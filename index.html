@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1c5a41">
+<title>SSAP &amp; SSAP 404 포커 · 여의도 Ivy 골프존</title>
+<script>document.documentElement.toggleAttribute('data-wide', window.innerWidth >= 800);</script>
+<style>
+  :root{
+    --cw: 52px; --ch: 73px;
+    --lime: #5CFF3B; --lime2: #4ADE80;
+    --panel: #1d2531; --panel-d: #141b24; --edge: #0a0f15;
+    --gold: #ffcc4d; --blue: #3fa6ff; --red: #ff5a48; --green: #3ed08a;
+    --ink: #eef4f0; --dim: #a9b8c6;
+  }
+  html[data-wide]{ --cw: 90px; --ch: 126px; }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ height:100%; -webkit-text-size-adjust:100%; }
+  body{
+    height:100%; margin:0;
+    font-family:'Pretendard','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
+    color:var(--ink); background:#0b1411;
+    overflow:hidden; overscroll-behavior:none;
+    -webkit-user-select:none; user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  button{ font-family:inherit; color:inherit; }
+  .px{ font-family:'Press Start 2P','Galmuri11',monospace; }
+  [hidden]{ display:none !important; }
+
+  /* ============ APP FRAME ============ */
+  #app{ position:fixed; inset:0; display:flex; flex-direction:column; overflow:hidden; }
+  html[data-wide] #app{ flex-direction:row; }
+  #sidebar{ display:none; }
+  html[data-wide] #sidebar{
+    display:flex; flex-direction:column; gap:8px;
+    width:312px; flex:0 0 312px; height:100%;
+    padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#26313f 0%,#1a222d 55%,#151c25 100%);
+    border-right:4px solid #080d12; box-shadow:4px 0 0 #060a0d;
+    overflow-y:auto; z-index:6;
+  }
+  #stage{ position:relative; flex:1 1 auto; min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+
+  /* brand strip (desktop) */
+  .brand-strip{ display:flex; align-items:center; gap:8px; padding:2px 2px 4px; }
+  .brand-logo-chip{ flex:0 0 auto; background:#fff; border-radius:10px; border:3px solid #0a0f14; box-shadow:0 3px 0 #060a0d; padding:3px 4px; display:flex; align-items:center; justify-content:center; }
+  .brand-logo-chip img{ height:34px; width:auto; display:block; }
+  .brand-txt{ min-width:0; line-height:1.15; }
+  .brand-txt b{ display:block; font-family:'Galmuri11'; font-size:15px; color:#fff; letter-spacing:.5px; white-space:nowrap; }
+  .brand-txt b em{ font-style:normal; color:var(--lime); }
+  .brand-txt span{ display:block; font-family:'Galmuri11'; font-size:11.5px; color:var(--lime2); white-space:nowrap; }
+
+  /* sidebar bits */
+  .blind-banner{
+    display:flex; align-items:center; justify-content:center; height:44px;
+    border-radius:12px; border:3px solid #08121c;
+    background:linear-gradient(180deg,#3aa8ff 0%,#1878d6 55%,#0f5fae 100%);
+    box-shadow:0 4px 0 #08121c, inset 0 2px 0 rgba(255,255,255,.35);
+    font-family:'Galmuri11'; font-weight:700; font-size:22px; letter-spacing:1px; color:#fff;
+    text-shadow:0 2px 0 rgba(0,0,0,.4); white-space:nowrap; padding:0 8px;
+  }
+  .blind-banner.big{ background:linear-gradient(180deg,#31c2c8 0%,#148a9c 55%,#0d6474 100%); border-color:#05242b; box-shadow:0 4px 0 #05242b, inset 0 2px 0 rgba(255,255,255,.32); }
+  .blind-banner.boss{ background:linear-gradient(180deg,#ff7a55 0%,#d4328c 55%,#7a1f8a 100%); border-color:#2b0714; box-shadow:0 4px 0 #2b0714, inset 0 2px 0 rgba(255,255,255,.3); }
+  .panel{
+    background:linear-gradient(180deg,#232d3a,#1a222d);
+    border:3px solid #080d12; border-radius:14px;
+    box-shadow:0 4px 0 #06090c, inset 0 1px 0 rgba(255,255,255,.06);
+    padding:9px 10px;
+  }
+  .blind-panel{ display:flex; align-items:center; gap:10px; }
+  .blind-badge{
+    flex:0 0 auto; width:72px; height:72px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'Press Start 2P'; font-size:8.5px; line-height:1.5; color:#fff;
+    border:3px solid #080d12;
+    background:radial-gradient(circle at 35% 30%, #6394ff, #2c3fa8 55%, #19205e);
+    box-shadow:0 4px 0 #06090c, inset 0 0 0 3px rgba(255,255,255,.18);
+    transform:rotate(-8deg); text-shadow:0 1px 0 rgba(0,0,0,.55); letter-spacing:.5px;
+  }
+  .blind-badge.big{ background:radial-gradient(circle at 35% 30%, #4fd3e8, #1b6aa8 55%, #0f3a66); }
+  .blind-badge.boss{ background:radial-gradient(circle at 35% 30%, #ff8a7a, #a3239a 55%, #4a0d52); }
+  .blind-right{ min-width:0; flex:1; display:flex; flex-direction:column; gap:2px; }
+  .blind-lab{ font-size:13px; color:#c3d0dc; line-height:1.1; }
+  .blind-target{ display:flex; align-items:center; gap:5px; }
+  .blind-target span{ font-family:'Press Start 2P'; font-size:20px; color:#ff6a5a; text-shadow:0 2px 0 #000; letter-spacing:-.5px; }
+  .blind-reward{ font-size:13px; color:#ffd76a; font-weight:700; }
+  .blind-reward span{ font-family:'Press Start 2P'; font-size:12px; margin-left:2px; color:var(--gold); }
+  .chip-ico{ width:17px; height:17px; flex:0 0 auto; display:block; }
+  .chip-ico.big{ width:22px; height:22px; }
+  .boss-panel{ padding:8px 10px; border-color:#3a0b14; background:linear-gradient(180deg,#3a1d2a,#24131c); }
+  .boss-title{ font-family:'Galmuri11'; font-weight:700; font-size:14px; color:#ffb199; margin-bottom:2px; }
+  .boss-desc{ font-size:12px; line-height:1.35; color:#f0d5cf; }
+  .score-panel{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; }
+  .sp-lbl{ font-family:'Galmuri11'; font-size:15px; line-height:1.15; color:#d5e0ea; }
+  .sp-val{ display:flex; align-items:center; gap:6px; }
+  .sp-val span{ font-family:'Press Start 2P'; font-size:20px; color:#fff; text-shadow:0 2px 0 #000; }
+  .hand-panel{ padding:10px 10px 11px; display:flex; flex-direction:column; gap:8px; }
+  .hp-name-row{ display:flex; align-items:baseline; justify-content:center; gap:6px; min-height:24px; white-space:nowrap; }
+  .hp-name{ font-family:'Galmuri11'; font-weight:700; font-size:21px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.5); overflow:hidden; text-overflow:ellipsis; max-width:220px; }
+  .hp-lv{ font-family:'JetBrains Mono',monospace; font-size:14px; color:#ffd76a; }
+  .hp-nums{ display:flex; align-items:center; gap:6px; }
+  .hp-x{ font-family:'Press Start 2P'; font-size:17px; color:#ff5a48; text-shadow:0 2px 0 #000; }
+  .chipbox,.multbox{
+    font-family:'Press Start 2P'; color:#fff; text-align:center;
+    border-radius:10px; text-shadow:0 2px 0 rgba(0,0,0,.35);
+    display:inline-block; line-height:1.1;
+  }
+  .hp-nums .chipbox,.hp-nums .multbox{ flex:1 1 0; min-width:0; padding:12px 4px; font-size:23px; }
+  .chipbox{ background:linear-gradient(180deg,#4db5ff 0%,#1c7ec9 55%,#115e9e 100%); border:3px solid #071019; box-shadow:0 4px 0 #071019, inset 0 2px 0 rgba(255,255,255,.32); }
+  .multbox{ background:linear-gradient(180deg,#ff7a5c 0%,#e83d28 55%,#b92315 100%); border:3px solid #3a0b06; box-shadow:0 4px 0 #3a0b06, inset 0 2px 0 rgba(255,255,255,.32); }
+  .bump{ animation:bump .22s ease; }
+  @keyframes bump{ 0%{transform:scale(1)} 45%{transform:scale(1.14)} 100%{transform:scale(1)} }
+
+  .side-grid{
+    display:grid; gap:8px;
+    grid-template-columns:1.12fr 1fr 1fr;
+    grid-template-areas:"run hand disc" "run money money" "opt ante round";
+  }
+  .side-btn{
+    border:3px solid #0a0f15; border-radius:12px; color:#fff;
+    font-family:'Galmuri11'; font-weight:700; letter-spacing:1px;
+    cursor:pointer; text-shadow:0 2px 0 rgba(0,0,0,.38);
+    box-shadow:0 4px 0 #06090c, inset 0 2px 0 rgba(255,255,255,.25);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .side-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 #06090c, inset 0 2px 0 rgba(255,255,255,.2); }
+  .btn-red{ background:linear-gradient(180deg,#ff8a5c,#e5462d); border-color:#3a1009; }
+  .btn-amber{ background:linear-gradient(180deg,#ffc24a,#e68d14); border-color:#3a2508; }
+  .btn-blue{ background:linear-gradient(180deg,#46adff,#1873c8); border-color:#081a2b; box-shadow:0 4px 0 #081a2b, inset 0 2px 0 rgba(255,255,255,.25); }
+  .btn-green{ background:linear-gradient(180deg,#6df25a,#1fa34a); border-color:#083a14; box-shadow:0 4px 0 #083a14, inset 0 2px 0 rgba(255,255,255,.28); color:#06210c; text-shadow:0 1px 0 rgba(255,255,255,.25); }
+  .btn-dark{ background:linear-gradient(180deg,#3c4e66,#2a3749); border-color:#080d12; }
+  .btn-lime{ background:linear-gradient(180deg,#5CFF3B,#1fa34a); border-color:#083a14; color:#06210c; text-shadow:0 1px 0 rgba(255,255,255,.25); box-shadow:0 4px 0 #083a14, inset 0 2px 0 rgba(255,255,255,.3); }
+  .run-info{ grid-area:run; min-height:92px; font-size:24px; line-height:1.15; display:flex; align-items:center; justify-content:center; }
+  .opt-btn{ grid-area:opt; min-height:58px; font-size:23px; }
+  .stat{
+    background:linear-gradient(#161d27,#10161e); border:3px solid #080d12; border-radius:12px;
+    padding:5px 4px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.05), 0 3px 0 #06090c; min-width:0;
+  }
+  .stat .lbl{ font-family:'Galmuri11'; font-size:12.5px; color:#aeb9c6; line-height:1; }
+  .stat .val{ font-family:'Press Start 2P'; font-size:19px; line-height:1.15; color:#fff; text-shadow:0 2px 0 #000; }
+  .stat .val.blue{ color:#58b9ff; } .stat .val.red{ color:#ff6f5f; } .stat .val.gold{ color:var(--gold); }
+  .stat .val.zero{ color:#7b8794; }
+  .hand-stat{ grid-area:hand; } .disc-stat{ grid-area:disc; }
+  .money-stat{ grid-area:money; flex-direction:row !important; gap:8px; padding:8px 6px; }
+  .money-stat .val{ font-size:24px; }
+  .ante-stat{ grid-area:ante; } .round-stat{ grid-area:round; }
+
+  .side-minor{ display:flex; gap:6px; }
+  .side-minor button{
+    flex:1 1 auto; min-width:0; min-height:44px; padding:0 4px; border-radius:11px; border:3px solid #080d12;
+    font-family:'Galmuri11'; font-weight:700; font-size:13px; color:#fff; cursor:pointer; white-space:nowrap;
+    box-shadow:0 3px 0 #06090c, inset 0 2px 0 rgba(255,255,255,.2);
+  }
+  .side-minor .js-speed{ flex:0 0 72px; font-size:12px; }
+  .side-minor .js-mute{ flex:0 0 76px; font-size:12px; }
+  .side-minor .rank-btn{ flex:2 1 auto; background:linear-gradient(180deg,#2a3b4d,#1c2836); border-color:#0a1a14; color:var(--lime); }
+  .side-minor button:active{ transform:translateY(2px); box-shadow:0 1px 0 #06090c; }
+
+  /* ============ MOBILE TOP ============ */
+  .mtop{
+    display:flex; flex-direction:column; gap:5px;
+    padding:calc(6px + env(safe-area-inset-top)) 10px 6px;
+    background:linear-gradient(180deg,#232e3b,#1a232e);
+    border-bottom:3px solid #080d12; z-index:5; flex:0 0 auto;
+  }
+  html[data-wide] .mtop{ display:none; }
+  .m-brand{ display:flex; align-items:center; gap:7px; min-width:0; }
+  .m-brand .brand-logo-chip{ border-width:2px; border-radius:8px; padding:2px 3px; box-shadow:0 2px 0 #060a0d; }
+  .m-brand .brand-logo-chip img{ height:26px; }
+  .m-brand .brand-txt b{ font-size:13px; }
+  .m-brand .brand-txt span{ font-size:10px; }
+  .m-money{ margin-left:auto; font-family:'Press Start 2P'; font-size:13px; color:var(--gold); text-shadow:0 2px 0 #000; white-space:nowrap; }
+  .m-row{ display:flex; align-items:center; gap:5px; min-width:0; }
+  .m-blind{
+    flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    border-radius:9px; padding:0 8px; height:32px; display:inline-flex; align-items:center;
+    font-family:'Galmuri11'; font-weight:700; font-size:14px; color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.45);
+    border:2px solid #08121c; background:linear-gradient(180deg,#3aa8ff,#1878d6);
+    box-shadow:0 2px 0 #08121c;
+  }
+  .m-blind.big{ background:linear-gradient(180deg,#31c2c8,#148a9c); }
+  .m-blind.boss{ background:linear-gradient(180deg,#ff7a55,#c3247a); }
+  .m-target{ display:flex; align-items:center; gap:3px; flex:0 0 auto; }
+  .m-target b{ font-family:'Press Start 2P'; font-size:11px; font-weight:400; color:#ff6a5a; text-shadow:0 1px 0 #000; white-space:nowrap; }
+  .m-target .chip-ico{ width:14px; height:14px; }
+  .mini-btn{
+    flex:0 0 auto; min-width:44px; height:44px; padding:0 5px; border-radius:9px;
+    border:2px solid #080d12; background:linear-gradient(180deg,#3c4e66,#2a3749);
+    font-family:'Galmuri11'; font-weight:700; font-size:12px; color:#fff;
+    box-shadow:0 3px 0 #06090c, inset 0 1px 0 rgba(255,255,255,.18); cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; line-height:1;
+  }
+  .mini-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #06090c; }
+  .mini-btn.lime{ color:var(--lime); }
+  .mini-btn.mute-on{ color:var(--lime); }
+  .m-row .spacer{ flex:1 1 auto; }
+  .m-scoreline{ display:flex; align-items:center; gap:8px; min-width:0; }
+  .m-score{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .m-score-top{ display:flex; align-items:baseline; gap:5px; white-space:nowrap; }
+  .m-score-top .lbl{ font-family:'Galmuri11'; font-size:11px; color:#b6c5d3; }
+  .m-score-top b{ font-family:'Press Start 2P'; font-size:14px; color:#fff; text-shadow:0 2px 0 #000; }
+  .m-score-top .tgt{ font-family:'JetBrains Mono',monospace; font-size:11px; color:#93a3b4; }
+  .m-bar{ height:8px; border-radius:5px; background:#0c141b; border:2px solid #05090d; overflow:hidden; }
+  .m-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#4ADE80,#5CFF3B); border-radius:4px; transition:width .18s; }
+  .m-preview{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:3px; max-width:172px; }
+  .mh-name{ font-family:'Galmuri11'; font-weight:700; font-size:12px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:172px; }
+  .mh-nums{ display:flex; align-items:center; gap:3px; }
+  .mh-nums .mx{ font-family:'Press Start 2P'; font-size:10px; color:#ff5a48; }
+  .chipbox.sm,.multbox.sm{ font-size:10.5px; padding:4px 5px; border-width:2px; border-radius:6px; box-shadow:0 2px 0 #071019; min-width:34px; }
+  .multbox.sm{ box-shadow:0 2px 0 #3a0b06; }
+  .m-boss{ font-family:'Pretendard'; font-size:11.5px; color:#ffb199; line-height:1.25; background:rgba(120,20,40,.35); border:1px solid #5a1a2a; border-radius:7px; padding:3px 7px; }
+
+  /* ============ MOBILE JOKER ROW ============ */
+  #mjokers{
+    display:flex; align-items:center; gap:6px; padding:5px 10px 5px;
+    background:linear-gradient(180deg,#143c2d,#0f3024); border-bottom:3px solid #081a13; z-index:4; flex:0 0 auto;
+  }
+  html[data-wide] #mjokers{ display:none; }
+
+  /* ============ TABLE ============ */
+  #table{ position:relative; flex:1 1 auto; min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+  .felt{ position:absolute; inset:0; z-index:0; overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 15% 10%, #2a7d5c 0%, rgba(42,125,92,0) 55%),
+      radial-gradient(100% 80% at 90% 85%, #1c6a4e 0%, rgba(28,106,78,0) 60%),
+      linear-gradient(160deg,#1c6549 0%, #154a38 55%, #0f3527 100%);
+  }
+  .felt::before{
+    content:''; position:absolute; inset:-45%;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(255,255,255,.055) 0deg 16deg, rgba(0,0,0,.07) 16deg 34deg,
+      rgba(255,255,255,.03) 34deg 50deg, rgba(0,0,0,.09) 50deg 70deg);
+    filter:blur(22px); opacity:.92; border-radius:50%;
+    animation:feltSpin 42s linear infinite; will-change:transform;
+  }
+  .felt::after{
+    content:''; position:absolute; inset:-30%;
+    background:
+      radial-gradient(40% 32% at 28% 33%, rgba(98,200,152,.30), transparent 70%),
+      radial-gradient(36% 30% at 70% 62%, rgba(5,32,23,.45), transparent 70%),
+      radial-gradient(30% 26% at 48% 82%, rgba(70,170,125,.22), transparent 70%);
+    filter:blur(26px); animation:feltDrift 17s ease-in-out infinite alternate; will-change:transform;
+  }
+  .felt-swirl{
+    position:absolute; inset:-15%; z-index:0; pointer-events:none; background-size:100% 100%; background-repeat:no-repeat;
+    will-change:transform;
+  }
+  .felt-swirl.s1{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0055 0.009' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 2.2 -0.72'/%3E%3C/filter%3E%3Crect width='900' height='700' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.85; filter:blur(3px); animation:feltWaveA 26s ease-in-out infinite alternate;
+  }
+  .felt-swirl.s2{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0038 0.007' numOctaves='3' seed='29'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.82  0 0 0 0 0.56  0 0 0 1.5 -0.78'/%3E%3C/filter%3E%3Crect width='900' height='700' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.42; filter:blur(4px); mix-blend-mode:screen; animation:feltWaveB 34s ease-in-out infinite alternate;
+  }
+  @keyframes feltWaveA{ 0%{ transform:translate(-2.5%,-2%) rotate(-3deg) scale(1.04); } 100%{ transform:translate(2.5%,2%) rotate(3deg) scale(1.1); } }
+  @keyframes feltWaveB{ 0%{ transform:translate(2%,1.5%) rotate(2deg) scale(1.08); } 100%{ transform:translate(-2%,-1.5%) rotate(-2deg) scale(1.02); } }
+  @media (prefers-reduced-motion: reduce){ .felt-swirl{ animation:none !important; } }
+  .felt-vig{ position:absolute; inset:0; z-index:0; pointer-events:none; box-shadow:inset 0 0 130px rgba(2,10,7,.55); }
+  @keyframes feltSpin{ from{ transform:rotate(0deg) scale(1.08); } to{ transform:rotate(360deg) scale(1.08); } }
+  @keyframes feltDrift{ 0%{ transform:translate(-3.5%,-2.5%) scale(1); } 100%{ transform:translate(3.5%,2.5%) scale(1.12); } }
+  @media (prefers-reduced-motion: reduce){
+    .felt::before,.felt::after{ animation:none; }
+  }
+
+  /* jokers */
+  #jokerBar{ display:flex; gap:4px; justify-content:center; flex:1 1 auto; min-width:0; }
+  html[data-wide] #jokerBar{ flex:0 0 auto; padding:10px 8px 0; gap:8px; z-index:2; }
+  .joker-slot{ position:relative; flex:0 0 auto; width:50px; height:62px; border-radius:8px; padding:0; }
+  html[data-wide] .joker-slot{ width:66px; height:84px; border-radius:10px; }
+  .joker-slot.empty{ border:2.5px dashed rgba(4,12,9,.5); background:rgba(4,16,11,.30); box-shadow:inset 0 3px 6px rgba(0,0,0,.35); }
+  .joker-slot.filled{
+    border:2.5px solid #0a0f14; background:linear-gradient(160deg,var(--c1),var(--c2));
+    box-shadow:0 3px 0 #060a0d, inset 0 0 0 2px rgba(255,255,255,.18);
+    cursor:pointer; overflow:visible; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  html[data-wide] .joker-slot.filled{ border-width:3px; box-shadow:0 4px 0 #060a0d, inset 0 0 0 2px rgba(255,255,255,.18); }
+  .joker-slot.filled::before{ content:''; position:absolute; inset:0; border-radius:6px; pointer-events:none;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.13) 0 3px, transparent 3px 8px); }
+  .joker-slot .jg{ position:relative; font-size:19px; line-height:1; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.5); font-weight:900; }
+  html[data-wide] .joker-slot .jg{ font-size:28px; }
+  .joker-slot .joker-name{ position:relative; font-family:'Galmuri11'; font-size:7px; line-height:1.05; color:#fff; text-align:center; text-shadow:0 1px 0 rgba(0,0,0,.6); padding:0 1px; word-break:keep-all; }
+  html[data-wide] .joker-slot .joker-name{ font-size:9px; padding:0 2px; }
+  .joker-slot.trig{ animation:jpop .42s ease; }
+  @keyframes jpop{ 0%{ transform:scale(1); } 35%{ transform:scale(1.22) translateY(-6px); box-shadow:0 0 0 3px #fff, 0 0 18px rgba(255,255,255,.8), 0 4px 0 #060a0d; } 100%{ transform:scale(1); } }
+
+  /* deck stack */
+  #deckStack{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:0; padding:0; cursor:pointer; flex:0 0 auto; }
+  .deck-back{
+    position:relative; width:38px; height:54px; border-radius:6px;
+    background:linear-gradient(145deg,#2f83d8,#16479a); border:2px solid #0a0f14;
+    box-shadow:3px 3px 0 #0d2452, 0 3px 0 #060a0d; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .deck-back::before{ content:''; position:absolute; inset:3px; border:1px solid rgba(255,255,255,.55); border-radius:3px; }
+  .deck-back img{ position:relative; width:78%; height:auto; background:#fff; border-radius:3px; padding:1px; display:block; }
+  #deckStack .deck-count-lbl{ font-family:'Press Start 2P'; font-size:8px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.7); white-space:nowrap; }
+  html[data-wide] #deckStack{ position:absolute; right:26px; bottom:116px; z-index:4; gap:4px; }
+  html[data-wide] .deck-back{ width:66px; height:92px; border-radius:9px; box-shadow:4px 4px 0 #0d2452, 0 4px 0 #060a0d; }
+  html[data-wide] #deckStack .deck-count-lbl{ font-size:12px; }
+
+  /* play zone */
+  #playZone{ position:relative; z-index:2; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px 8px; gap:8px; }
+  .pv-board{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .pv-handname{ font-family:'Galmuri11'; font-weight:700; font-size:18px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.65); white-space:nowrap; }
+  html[data-wide] .pv-handname{ font-size:24px; }
+  .pv-handname span{ font-family:'JetBrains Mono',monospace; font-size:12px; color:#ffd76a; }
+  html[data-wide] .pv-handname span{ font-size:16px; }
+  .pv-nums{ display:flex; align-items:center; gap:5px; }
+  .pv-nums .chipbox,.pv-nums .multbox{ padding:7px 4px; font-size:15px; min-width:62px; border-width:2.5px; }
+  html[data-wide] .pv-nums .chipbox, html[data-wide] .pv-nums .multbox{ padding:10px 6px; font-size:24px; min-width:112px; }
+  .pv-x{ font-family:'Press Start 2P'; font-size:14px; color:#ff5a48; text-shadow:0 2px 0 #000; }
+  html[data-wide] .pv-x{ font-size:20px; }
+  .pv-total{ margin-left:4px; font-family:'Press Start 2P'; font-size:14px; color:#ffe066; text-shadow:0 2px 0 #000; white-space:nowrap; opacity:0; transform:scale(.8); transition:opacity .18s, transform .18s; }
+  html[data-wide] .pv-total{ font-size:22px; }
+  .pv-total.show{ opacity:1; transform:scale(1); }
+  .played-cards{ display:flex; justify-content:center; align-items:flex-end; gap:4px; min-height:calc(var(--ch) + 10px); padding-top:10px; }
+  html[data-wide] .played-cards{ gap:6px; }
+  .pv-hint{ font-family:'Pretendard'; font-size:11px; color:rgba(255,255,255,.75); text-shadow:0 1px 0 rgba(0,0,0,.6); }
+  #skipBtn{
+    position:absolute; right:8px; bottom:6px; z-index:6; min-height:44px; padding:0 12px;
+    border-radius:10px; border:2.5px solid #083a14; background:linear-gradient(180deg,#5CFF3B,#1fa34a);
+    color:#06210c; font-family:'Galmuri11'; font-weight:700; font-size:14px; cursor:pointer;
+    box-shadow:0 3px 0 #083a14;
+  }
+  #skipBtn:active{ transform:translateY(2px); box-shadow:0 1px 0 #083a14; }
+
+  /* hand */
+  .hand-zone{ position:relative; z-index:2; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:1px; padding:4px 8px 0; }
+  .hand-cards{ display:flex; justify-content:center; align-items:flex-end; height:calc(var(--ch) + 16px); padding-top:16px; }
+  .hand-cards .card + .card{ margin-left:calc(var(--cw) * -0.16); }
+  html[data-wide] .hand-cards .card + .card{ margin-left:calc(var(--cw) * -0.125); }
+  .hand-count{ font-family:'Press Start 2P'; font-size:10px; color:#e8f4ee; text-shadow:0 1px 0 rgba(0,0,0,.7); margin-top:1px; }
+  html[data-wide] .hand-count{ font-size:11px; }
+
+  /* cards */
+  .card{
+    --sc:#1b2440;
+    position:relative; flex:0 0 auto; width:var(--cw); height:var(--ch);
+    border-radius:calc(var(--cw) * 0.115);
+    background:#fbf7ec; padding:0; margin:0;
+    border:calc(var(--cw) * 0.03 + 1px) solid #0b1116;
+    box-shadow:0 calc(var(--cw)*0.045) 0 #081014, 0 calc(var(--cw)*0.07) calc(var(--cw)*0.1) rgba(0,0,0,.35);
+    cursor:pointer; color:var(--sc);
+    transition:transform .16s cubic-bezier(.34,1.56,.64,1), box-shadow .16s, filter .16s;
+    z-index:1; font-family:'Pretendard',sans-serif; overflow:visible;
+    -webkit-appearance:none; appearance:none;
+  }
+  .card.s-H{ --sc:#dc2645; }
+  .card.s-D{ --sc:#e05a16; }
+  .card.s-S{ --sc:#1a2238; }
+  .card.s-C{ --sc:#1d2b45; }
+  .card .inner{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; background:linear-gradient(160deg,#fffdf6 0%, #f7f0df 100%); pointer-events:none; }
+  .card .inner::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9), inset 0 0 0 calc(var(--cw)*0.035) rgba(20,30,40,.08); }
+  .cnr{ position:absolute; display:flex; flex-direction:column; align-items:center; line-height:1; color:var(--sc); }
+  .cnr.tl{ top:6%; left:6.5%; } .cnr.br{ bottom:6%; right:6.5%; transform:rotate(180deg); }
+  .cnr b{ font-family:'Press Start 2P', monospace; font-size:calc(var(--cw)*0.2); font-weight:400; letter-spacing:-1px; }
+  .cnr i{ font-style:normal; font-size:calc(var(--cw)*0.225); margin-top:calc(var(--cw)*0.015); line-height:1; }
+  .face{ position:absolute; inset:0; pointer-events:none; }
+  .pips{ position:absolute; inset:18% 17% 17% 17%; }
+  .pip{ position:absolute; transform:translate(-50%,-50%); font-style:normal; font-size:calc(var(--cw)*0.215); line-height:1; color:var(--sc); font-family:'Pretendard',sans-serif; }
+  .pip.flip{ transform:translate(-50%,-50%) rotate(180deg); }
+  .pip.big{ position:absolute; left:50%; top:50%; transform:translate(-50%,-52%); font-size:calc(var(--cw)*0.5); }
+  .ace-orn{ position:absolute; inset:24% 21% 20%; border:calc(var(--cw)*0.028) dashed rgba(0,0,0,.22); border-radius:50%; }
+  .facesvg{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:calc(var(--cw)*0.74); height:calc(var(--ch)*0.74); }
+  .card.sel{
+    transform:translateY(-14px); z-index:5;
+    box-shadow:0 0 0 3px #c8ff4d, 0 calc(var(--cw)*0.07) 0 #081014, 0 10px 18px rgba(0,0,0,.45);
+  }
+  @media (hover:hover){
+    .card:not(.sel):not(.inplay):hover{ transform:translateY(-6px); z-index:4; }
+  }
+  .card.inplay{ cursor:default; animation:riseIn .26s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes riseIn{ from{ transform:translateY(80px) scale(.78); opacity:.2; } to{ transform:translateY(0) scale(1); opacity:1; } }
+  .card.scoring{
+    transform:translateY(-8px) scale(1.06); z-index:6;
+    box-shadow:0 0 0 4px #fff, 0 0 22px rgba(255,255,255,.85), 0 calc(var(--cw)*0.06) 0 #081014;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .card.debuff{ filter:grayscale(.85) brightness(.72); }
+  .card.debuff-hit{ filter:grayscale(.9) brightness(.55); animation:shakeX .3s; }
+  @keyframes shakeX{ 0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-3px); } 75%{ transform:translateX(3px); } }
+  .dm{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:calc(var(--cw)*0.4); color:#ff3b30; font-family:'Press Start 2P'; text-shadow:0 2px 0 #000; z-index:3; opacity:.92; }
+  .card.enh-bonus{ box-shadow:0 0 0 3px #ffd23f, 0 calc(var(--cw)*0.045) 0 #081014, 0 0 14px rgba(255,210,63,.55); }
+  .card.enh-mult{ box-shadow:0 0 0 3px #ff5a7a, 0 calc(var(--cw)*0.045) 0 #081014, 0 0 14px rgba(255,90,122,.55); }
+  .card.enh-glass{ box-shadow:0 0 0 3px #c9f3ff, 0 calc(var(--cw)*0.045) 0 #081014, 0 0 16px rgba(140,230,255,.7); }
+  .card.enh-glass .inner{ background:linear-gradient(135deg, rgba(235,252,255,.95), rgba(163,226,250,.78) 55%, rgba(220,248,255,.92)); }
+  .card.sel.enh-bonus{ box-shadow:0 0 0 3px #ffd23f, 0 0 0 6px #c8ff4d, 0 calc(var(--cw)*0.07) 0 #081014; }
+  .card.sel.enh-mult{ box-shadow:0 0 0 3px #ff5a7a, 0 0 0 6px #c8ff4d, 0 calc(var(--cw)*0.07) 0 #081014; }
+  .card.sel.enh-glass{ box-shadow:0 0 0 3px #c9f3ff, 0 0 0 6px #c8ff4d, 0 calc(var(--cw)*0.07) 0 #081014; }
+  .enh-badge{
+    position:absolute; top:-8%; right:-8%; width:calc(var(--cw)*0.32); height:calc(var(--cw)*0.32); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-family:'Press Start 2P'; font-size:calc(var(--cw)*0.13);
+    color:#fff; border:2px solid #0b1116; z-index:4; box-shadow:0 2px 0 #081014;
+  }
+  .enh-badge.b{ background:#e0a90c; } .enh-badge.m{ background:#e2334e; } .enh-badge.g{ background:#2a9fd6; }
+  .pop{
+    position:absolute; left:50%; top:-6%; transform:translate(-50%,0); z-index:9; pointer-events:none;
+    font-family:'Press Start 2P'; font-size:calc(var(--cw)*0.19); white-space:nowrap;
+    text-shadow:0 2px 0 rgba(0,0,0,.7); animation:popUp .8s ease-out forwards;
+  }
+  .pop.chip{ color:#8fd4ff; } .pop.mult{ color:#ff8a75; } .pop.grey{ color:#cfd4da; } .pop.gold{ color:#d6ff6a; }
+  @keyframes popUp{ 0%{ opacity:0; transform:translate(-50%,8px) scale(.7); } 20%{ opacity:1; transform:translate(-50%,-4px) scale(1.1); } 100%{ opacity:0; transform:translate(-50%,-34px) scale(1); } }
+
+  /* controls */
+  #controls{ position:relative; z-index:3; display:flex; align-items:center; justify-content:center; gap:8px; padding:4px 10px 4px; flex:0 0 auto; }
+  #btnPlay, #btnDiscard{
+    flex:1 1 0; min-width:0; height:52px; border-radius:12px; border:3px solid #08131f;
+    font-family:'Galmuri11'; font-weight:700; font-size:19px; letter-spacing:1px; color:#fff;
+    text-shadow:0 2px 0 rgba(0,0,0,.4); cursor:pointer;
+    box-shadow:0 4px 0 #08131f, inset 0 2px 0 rgba(255,255,255,.3);
+    transition:transform .08s, box-shadow .08s, opacity .15s;
+  }
+  #btnPlay{ background:linear-gradient(180deg,#4db5ff,#1873c8 60%,#115ea6); border-color:#081a2b; }
+  #btnDiscard{ background:linear-gradient(180deg,#ff755d,#e23f2b 60%,#b32518); border-color:#360b06; box-shadow:0 4px 0 #360b06, inset 0 2px 0 rgba(255,255,255,.3); }
+  #btnPlay:active, #btnDiscard:active{ transform:translateY(3px); box-shadow:0 1px 0 #08131f; }
+  #btnPlay.disabled, #btnDiscard.disabled{ opacity:.5; pointer-events:none; }
+  .sort-box{
+    flex:0 0 auto; border:3px solid rgba(240,246,250,.85); border-radius:12px; padding:3px 6px 5px;
+    background:rgba(8,24,18,.35); display:flex; flex-direction:column; align-items:center; gap:3px;
+    box-shadow:0 3px 0 rgba(0,0,0,.35);
+  }
+  .sort-title{ font-family:'Galmuri11'; font-size:11px; color:#f2f7f4; line-height:1; text-shadow:0 1px 0 rgba(0,0,0,.6); }
+  .sort-btns{ display:flex; gap:4px; }
+  .sort-btns button{
+    min-width:46px; height:44px; padding:0 6px; border-radius:9px; border:2px solid #3a2508;
+    background:linear-gradient(180deg,#ffc24a,#e68d14); font-family:'Galmuri11'; font-weight:700; font-size:15px;
+    color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.4); cursor:pointer; box-shadow:0 3px 0 #3a2508;
+  }
+  .sort-btns button.on{ background:linear-gradient(180deg,#e4ff7a,#9be02a); color:#173306; text-shadow:none; box-shadow:0 0 0 2px #fff, 0 3px 0 #3a2508; }
+  .sort-btns button:active{ transform:translateY(2px); box-shadow:0 1px 0 #3a2508; }
+  html[data-wide] #controls{ gap:16px; padding:6px 0 calc(12px + env(safe-area-inset-bottom)); }
+  html[data-wide] #btnPlay, html[data-wide] #btnDiscard{ flex:0 0 auto; width:204px; height:62px; font-size:26px; border-radius:14px; border-width:4px; }
+  html[data-wide] .sort-box{ padding:5px 12px 8px; border-radius:14px; gap:5px; }
+  html[data-wide] .sort-title{ font-size:17px; }
+  html[data-wide] .sort-btns button{ min-width:70px; height:40px; font-size:19px; }
+
+  #mCounters{
+    position:relative; z-index:3; display:flex; justify-content:center; align-items:center; gap:4px;
+    font-family:'Pretendard'; font-size:12px; color:#d5e6dc; text-shadow:0 1px 0 rgba(0,0,0,.55);
+    padding:0 10px calc(8px + env(safe-area-inset-bottom)); flex:0 0 auto;
+  }
+  #mCounters b{ font-family:'Press Start 2P'; font-size:9.5px; color:#fff; margin:0 2px; }
+  html[data-wide] #mCounters{ display:none; }
+
+  /* ============ OVERLAY / SHEETS ============ */
+  #overlay{
+    position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center;
+    padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(3,10,8,.74);
+  }
+  #overlay.show{ display:flex; }
+  .sheet{
+    width:min(960px,100%); max-height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#26303e 0%, #18202b 100%);
+    border:4px solid #080d12; border-radius:18px;
+    box-shadow:0 8px 0 #04080b, 0 24px 60px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.07);
+    padding:14px; color:var(--ink);
+  }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .modal-title{ font-family:'Galmuri11'; font-weight:700; font-size:23px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.4); line-height:1.2; }
+  .modal-x{ width:44px; height:44px; flex:0 0 auto; border-radius:12px; border:3px solid #080d12; background:#ff5a48; color:#fff; font-family:'Press Start 2P'; font-size:14px; box-shadow:0 3px 0 #3a0b06; cursor:pointer; }
+  .modal-foot{ display:flex; justify-content:flex-end; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .modal-foot.two{ justify-content:center; }
+  .modal-btn{
+    min-height:48px; padding:0 20px; border-radius:12px; border:3px solid #080d12;
+    font-family:'Galmuri11'; font-weight:700; font-size:18px; color:#fff; cursor:pointer;
+    box-shadow:0 4px 0 #05090c, inset 0 2px 0 rgba(255,255,255,.25); text-shadow:0 1px 0 rgba(0,0,0,.4);
+  }
+  .modal-btn.wide{ width:100%; }
+  .modal-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 #05090c; }
+
+  /* shop */
+  .shop-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .shop-title{ font-family:'Galmuri11'; font-weight:700; font-size:27px; color:#fff; letter-spacing:2px; display:flex; align-items:center; gap:8px; }
+  .shop-title img{ height:34px; width:auto; background:#fff; border-radius:8px; padding:3px; border:2px solid #0a0f14; }
+  .shop-head-right{ display:flex; align-items:center; gap:10px; }
+  .shop-slots{ font-family:'Galmuri11'; font-size:13px; color:#b9c6d4; }
+  .shop-money{ font-family:'Press Start 2P'; font-size:19px; color:var(--gold); text-shadow:0 2px 0 #000; }
+  .shop-sum{ background:rgba(0,0,0,.25); border:2px solid rgba(0,0,0,.45); border-radius:12px; padding:8px 12px; display:flex; flex-direction:column; gap:5px; }
+  .sum-main{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .sum-clear{ font-family:'Galmuri11'; font-size:18px; color:#ffe066; text-shadow:0 2px 0 rgba(0,0,0,.5); }
+  .sum-score{ font-family:'Press Start 2P'; font-size:11px; color:#cfe3ff; }
+  .sum-parts{ display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:#c6d3df; }
+  .sum-parts b{ color:#ffe066; font-family:'JetBrains Mono',monospace; }
+  .sum-total b{ color:#7df0a8; font-size:15px; }
+  .shop-items{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0; }
+  html[data-wide] .shop-items{ grid-template-columns:repeat(4,1fr); gap:12px; }
+  .shop-item{
+    position:relative; background:linear-gradient(180deg,#1f2a37,#141c26); border:3px solid #080d12;
+    border-radius:14px; padding:8px; display:flex; flex-direction:column; gap:5px;
+    box-shadow:0 4px 0 #05090c; min-width:0;
+  }
+  .shop-item.is-sold{ opacity:.58; }
+  .shop-item.bought{ animation:buyPulse .35s ease; }
+  @keyframes buyPulse{ 0%{ transform:scale(1);} 40%{ transform:scale(1.045); box-shadow:0 0 0 3px var(--lime), 0 4px 0 #05090c;} 100%{ transform:scale(1);} }
+  .item-top{ display:flex; justify-content:space-between; align-items:center; }
+  .type-tag{ font-family:'Galmuri11'; font-size:11px; padding:2px 7px; border-radius:6px; color:#fff; }
+  .t-joker{ background:#7a4dd8; } .t-planet{ background:#1f7ad6; } .t-tarot{ background:#d6378f; }
+  .item-price{ font-family:'Press Start 2P'; font-size:11px; color:var(--gold); }
+  .item-art{ height:62px; border-radius:10px; display:flex; align-items:center; justify-content:center; border:2px solid rgba(0,0,0,.35); overflow:hidden; position:relative; }
+  html[data-wide] .item-art{ height:82px; }
+  .art-joker{ background:linear-gradient(160deg,var(--c1),var(--c2)); }
+  .art-joker::before{ content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 5px, transparent 5px 11px); }
+  .art-joker .jg{ position:relative; font-size:32px; font-weight:900; color:#fff; text-shadow:0 3px 0 rgba(0,0,0,.5); }
+  html[data-wide] .art-joker .jg{ font-size:44px; }
+  .art-planet{ background:radial-gradient(circle at 50% 40%, #1c3d6e, #0d1b33); }
+  .planet-ball{
+    width:44px; height:44px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #9fd8ff, #2f7bd0 55%, #143b78);
+    border:2px solid #0b1a33; box-shadow:0 0 14px rgba(110,190,255,.6), inset -4px -5px 0 rgba(0,0,0,.25);
+    display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; text-shadow:0 1px 0 #000;
+  }
+  .art-tarot{ background:linear-gradient(160deg,var(--c1),var(--c2)); }
+  .tarot-glyph{ font-size:30px; color:#fff; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.45); }
+  .item-name{ font-family:'Galmuri11'; font-weight:700; font-size:14px; color:#fff; line-height:1.2; }
+  .item-desc{ font-size:11.5px; line-height:1.4; color:#b6c4d2; flex:1; word-break:keep-all; }
+  .item-note{ font-size:11px; color:#ff9a8a; }
+  .item-buy{
+    min-height:44px; border-radius:10px; border:3px solid #081a2b; background:linear-gradient(180deg,#46adff,#1873c8);
+    color:#fff; font-family:'Galmuri11'; font-weight:700; font-size:16px; cursor:pointer;
+    box-shadow:0 3px 0 #081a2b, inset 0 2px 0 rgba(255,255,255,.25); width:100%;
+  }
+  .item-buy:active{ transform:translateY(2px); box-shadow:0 1px 0 #081a2b; }
+  .item-buy.off{ filter:grayscale(.65) brightness(.78); }
+  .item-buy.sold{ background:#333d49; border-color:#151c24; box-shadow:none; display:flex; align-items:center; justify-content:center; font-family:'Galmuri11'; color:#9aa6b2; }
+  .shop-foot{ display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+  .shop-next-info{ width:100%; font-size:12px; color:#a9bccd; margin-bottom:-2px; }
+  .shop-next-info b{ color:var(--lime); font-family:'Galmuri11'; }
+  .shop-btn{
+    min-height:54px; padding:0 18px; border-radius:12px; border:3px solid #080d12;
+    font-family:'Galmuri11'; font-weight:700; font-size:18px; color:#fff; cursor:pointer;
+    box-shadow:0 4px 0 #05090c, inset 0 2px 0 rgba(255,255,255,.25); text-shadow:0 1px 0 rgba(0,0,0,.35);
+  }
+  .shop-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 #05090c; }
+  .shop-btn.next{ flex:1 1 auto; font-size:20px; }
+
+  /* run info */
+  .ri-table{ display:flex; flex-direction:column; gap:4px; }
+  .ri-row{ display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; background:rgba(255,255,255,.045); border-radius:8px; padding:6px 9px; border:2px solid transparent; }
+  .ri-row.cur{ border-color:var(--lime); background:rgba(92,255,59,.10); }
+  .ri-name{ font-family:'Galmuri11'; font-size:14px; color:#fff; }
+  .ri-lv{ font-family:'JetBrains Mono',monospace; font-size:12px; color:#ffd76a; margin-left:4px; }
+  .ri-nums{ display:flex; align-items:center; gap:4px; font-family:'Press Start 2P'; font-size:11px; }
+  .ri-chip{ color:#7cc8ff; } .ri-x{ color:#ff7a65; } .ri-mult{ color:#ff8a75; }
+  .ri-planet{ font-family:'Galmuri11'; font-size:12px; color:#9fb2c4; min-width:66px; text-align:right; }
+  .ri-stats{ display:flex; flex-wrap:wrap; gap:6px 14px; margin:12px 0 8px; font-size:13px; color:#c2cfdb; }
+  .ri-stats b{ color:#fff; font-family:'JetBrains Mono',monospace; }
+  .ri-jokers{ display:flex; flex-direction:column; gap:4px; font-size:13px; color:#c2cfdb; background:rgba(0,0,0,.2); border-radius:10px; padding:8px 10px; }
+  .ri-joker b{ display:inline-block; width:24px; text-align:center; color:#ffe066; }
+  .ri-none{ color:#8fa0b0; }
+
+  /* deck */
+  .deck-count{ font-family:'Press Start 2P'; font-size:13px; color:var(--gold); margin-left:6px; }
+  .deck-sum{ font-size:13px; color:#b9c6d4; margin-bottom:8px; }
+  .deck-suit{ margin-bottom:10px; }
+  .deck-suit-head{ font-family:'Galmuri11'; font-size:15px; margin-bottom:4px; display:flex; align-items:center; gap:6px; color:#e7eef4; }
+  .deck-suit-head b{ font-family:'JetBrains Mono',monospace; font-size:12px; color:#9fb2c4; margin-left:2px; }
+  .deck-suit-head .ds-sym{ font-size:19px; }
+  .ds-S .ds-sym{ color:#a9c0f0; } .ds-H .ds-sym{ color:#ff8a98; } .ds-D .ds-sym{ color:#ffb070; } .ds-C .ds-sym{ color:#a7d8b8; }
+  .deck-grid{ display:flex; flex-wrap:wrap; gap:5px; }
+  .mini-card{
+    position:relative; width:36px; height:48px; border-radius:6px; background:#fbf7ec; border:2px solid #0b1116;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; color:#1b2440;
+    box-shadow:0 2px 0 #081014;
+  }
+  .mini-card.s-H, .mini-card.s-D{ color:#d6223e; }
+  .mini-card b{ font-family:'Press Start 2P'; font-size:10px; font-weight:400; }
+  .mini-card i{ font-style:normal; font-size:12px; }
+  .mini-card.enh-bonus{ box-shadow:0 0 0 2px #ffd23f, 0 2px 0 #081014; }
+  .mini-card.enh-mult{ box-shadow:0 0 0 2px #ff5a7a, 0 2px 0 #081014; }
+  .mini-card.enh-glass{ background:#dff6ff; box-shadow:0 0 0 2px #9fe4ff, 0 2px 0 #081014; }
+  .deck-empty{ font-size:12px; color:#8fa0b0; }
+
+  /* joker modal */
+  .jm-body{ display:flex; gap:14px; align-items:center; }
+  .jm-art{
+    flex:0 0 auto; width:116px; height:146px; border-radius:14px; border:4px solid #080d12;
+    background:linear-gradient(160deg,var(--c1),var(--c2)); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 5px 0 #05090c, inset 0 0 0 3px rgba(255,255,255,.18); position:relative; overflow:hidden;
+  }
+  .jm-art::before{ content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 6px, transparent 6px 13px); }
+  .jm-art .jg{ position:relative; font-size:58px; font-weight:900; color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.5); }
+  .jm-name{ font-family:'Galmuri11'; font-weight:700; font-size:23px; color:#fff; margin-bottom:6px; }
+  .jm-desc{ font-size:15px; color:#cfdbe6; line-height:1.5; margin-bottom:8px; word-break:keep-all; }
+  .jm-sell{ font-size:13px; color:#9fb2c4; }
+  .jm-sell b{ color:var(--gold); font-family:'JetBrains Mono',monospace; }
+
+  /* options */
+  .opt-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 11px; margin-bottom:8px; }
+  .opt-row > div:first-child{ min-width:0; }
+  .opt-row b{ display:block; font-family:'Galmuri11'; font-size:15px; color:#fff; }
+  .opt-row span{ display:block; font-size:12px; color:#a9bccd; margin-top:2px; }
+  .opt-toggle,.opt-seg button{
+    min-height:44px; min-width:72px; padding:0 12px; border-radius:10px; border:2.5px solid #080d12;
+    background:linear-gradient(180deg,#3c4e66,#2a3749); color:#fff; font-family:'Galmuri11'; font-weight:700; font-size:14px; cursor:pointer;
+    box-shadow:0 3px 0 #06090c;
+  }
+  .opt-toggle.on{ background:linear-gradient(180deg,#5CFF3B,#1fa34a); color:#06210c; }
+  .opt-seg{ display:flex; gap:5px; }
+  .opt-seg button{ min-width:58px; }
+  .opt-seg button.on{ background:linear-gradient(180deg,#e4ff7a,#9be02a); color:#173306; }
+  .opt-danger{ margin-top:10px; }
+  .confirm-msg{ text-align:center; font-family:'Galmuri11'; font-size:16px; color:#ffd0c8; margin-bottom:10px; line-height:1.45; }
+  .confirm-msg span{ display:block; font-family:'Pretendard'; font-size:12px; color:#a9bccd; margin-top:3px; }
+
+  /* game over */
+  .over-wrap{ text-align:center; padding:6px 4px 2px; }
+  .over-kicker{ font-family:'Press Start 2P'; font-size:12px; color:#ff6a5a; letter-spacing:2px; margin-bottom:8px; }
+  .over-title{ font-family:'Galmuri11'; font-weight:700; font-size:36px; color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.5); margin-bottom:6px; }
+  .over-sub{ color:#b9c6d4; font-size:14px; margin-bottom:14px; }
+  .over-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:16px; }
+  .over-stats div{ background:rgba(0,0,0,.25); border:2px solid rgba(0,0,0,.4); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:4px; }
+  .over-stats span{ font-size:12px; color:#9fb2c4; }
+  .over-stats b{ font-family:'Galmuri11'; font-size:15px; color:#fff; }
+  .over-btn{ width:100%; min-height:56px; border-radius:14px; border:3px solid #083a14; font-family:'Galmuri11'; font-weight:700; font-size:22px; cursor:pointer; }
+
+  /* ranking / cloud */
+  .rank-hero{ display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.22); border:2px solid rgba(0,0,0,.4); border-radius:12px; padding:8px 10px; margin-bottom:10px; }
+  .rank-hero img{ height:44px; width:auto; background:#fff; border-radius:8px; padding:3px; border:2px solid #0a0f14; }
+  .rank-hero b{ display:block; font-family:'Galmuri11'; font-size:16px; color:#fff; }
+  .rank-hero span{ display:block; font-family:'Galmuri11'; font-size:12px; color:var(--lime2); margin-top:2px; }
+  .cloud-note,.cloud-warn{ border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:13px; line-height:1.5; }
+  .cloud-note{ background:rgba(74,222,128,.10); border:2px solid rgba(74,222,128,.4); color:#d6f5e2; }
+  .cloud-warn{ background:rgba(255,180,60,.10); border:2px solid rgba(255,180,60,.45); color:#ffe6bd; }
+  .cloud-note b,.cloud-warn b{ display:block; font-family:'Galmuri11'; font-size:15px; color:#fff; margin-bottom:3px; }
+  .cloud-note code,.cloud-warn code{ font-family:'JetBrains Mono',monospace; font-size:12px; background:rgba(0,0,0,.35); padding:1px 4px; border-radius:4px; }
+  .cloud-ok{ background:rgba(92,255,59,.10); border:2px solid rgba(92,255,59,.45); color:#dcffd2; }
+  .cloud-err{ background:rgba(255,90,72,.13); border:2px solid rgba(255,90,72,.5); color:#ffd2cb; }
+  .rank-tabs{ display:flex; gap:6px; margin-bottom:10px; }
+  .rank-tab{ flex:1; min-height:46px; border-radius:10px; border:2.5px solid #080d12; background:linear-gradient(180deg,#33455c,#25313f); color:#c9d6e2; font-family:'Galmuri11'; font-weight:700; font-size:15px; cursor:pointer; }
+  .rank-tab.on{ background:linear-gradient(180deg,#5CFF3B,#1fa34a); color:#06210c; }
+  .gbtn{
+    width:100%; min-height:48px; border-radius:11px; border:2.5px solid #0b1a33; background:#fff; color:#1f2a37;
+    font-family:'Pretendard'; font-weight:700; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 3px 0 #0b1a33;
+  }
+  .gbtn .gicon{ width:20px; height:20px; border-radius:50%; background:conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); border:2px solid #d7dde5; }
+  .or-line{ display:flex; align-items:center; gap:8px; color:#8fa0b0; font-size:12px; margin:9px 0; }
+  .or-line::before,.or-line::after{ content:''; flex:1; height:1px; background:rgba(255,255,255,.12); }
+  .form-row{ display:flex; flex-direction:column; gap:3px; margin-bottom:7px; }
+  .form-row label{ font-family:'Galmuri11'; font-size:12px; color:#b9c6d4; }
+  .form-row input{
+    width:100%; min-height:46px; border-radius:10px; border:2.5px solid #0a0f14; background:#101720; color:#fff;
+    padding:0 11px; font-family:'Pretendard'; font-size:15px; outline:none; -webkit-user-select:text; user-select:text;
+  }
+  .form-row input:focus{ border-color:var(--lime); box-shadow:0 0 0 2px rgba(92,255,59,.25); }
+  .form-row small{ font-size:11px; color:#8fa0b0; }
+  .auth-btn{ width:100%; min-height:50px; border-radius:11px; border:3px solid #081a2b; background:linear-gradient(180deg,#46adff,#1873c8); color:#fff; font-family:'Galmuri11'; font-weight:700; font-size:17px; cursor:pointer; box-shadow:0 4px 0 #081a2b; }
+  .auth-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 #081a2b; }
+  .auth-btn.off{ filter:grayscale(.6) brightness(.8); }
+  .auth-msg{ font-size:12.5px; margin-top:7px; color:#ffd0c8; line-height:1.4; }
+  .auth-msg.ok{ color:#bcf5c8; }
+  .profile-card{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:rgba(255,255,255,.05); border-radius:12px; padding:9px 11px; margin-bottom:10px; }
+  .profile-nick{ font-family:'Galmuri11'; font-weight:700; font-size:17px; color:var(--lime); }
+  .profile-email{ font-size:12px; color:#9fb2c4; width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .profile-card input{ flex:1 1 120px; min-width:0; min-height:44px; border-radius:9px; border:2.5px solid #0a0f14; background:#101720; color:#fff; padding:0 10px; font-size:14px; -webkit-user-select:text; user-select:text; }
+  .profile-card button{ min-height:44px; padding:0 12px; border-radius:9px; border:2.5px solid #080d12; background:linear-gradient(180deg,#5CFF3B,#1fa34a); color:#06210c; font-family:'Galmuri11'; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 3px 0 #083a14; }
+  .profile-card button.dark{ background:linear-gradient(180deg,#3c4e66,#2a3749); color:#fff; box-shadow:0 3px 0 #06090c; }
+  .rank-head-row{ display:flex; justify-content:space-between; align-items:center; margin:10px 0 5px; }
+  .rank-head-row b{ font-family:'Galmuri11'; font-size:15px; color:#fff; }
+  .rank-head-row button{ min-height:44px; padding:0 12px; border-radius:9px; border:2.5px solid #080d12; background:linear-gradient(180deg,#3c4e66,#2a3749); color:#fff; font-family:'Galmuri11'; font-weight:700; font-size:12px; cursor:pointer; box-shadow:0 3px 0 #06090c; }
+  .rank-list{ display:flex; flex-direction:column; gap:4px; }
+  .rank-row{ display:grid; grid-template-columns:38px 1fr auto auto; gap:6px; align-items:center; background:rgba(255,255,255,.045); border-radius:8px; padding:7px 8px; font-size:13px; }
+  .rank-row.head{ background:none; padding:2px 8px; color:#8fa0b0; font-size:11px; }
+  .rank-row.me{ border:2px solid var(--lime); background:rgba(92,255,59,.12); }
+  .rank-row .rk{ font-family:'Press Start 2P'; font-size:11px; color:#ffd76a; }
+  .rank-row .rn{ font-family:'Galmuri11'; font-weight:700; font-size:14px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rank-row .ra{ font-family:'JetBrains Mono',monospace; font-size:12px; color:#a9c0f0; white-space:nowrap; }
+  .rank-row .rs{ font-family:'Press Start 2P'; font-size:10px; color:var(--lime); white-space:nowrap; }
+  .rank-empty{ text-align:center; color:#8fa0b0; font-size:13px; padding:14px 6px; }
+  .rank-trunc{ grid-template-columns:38px 1fr auto; }
+
+  #sheet .btn-green{ color:#06210c; text-shadow:0 1px 0 rgba(255,255,255,.28); }
+
+  /* toast */
+  #toast{
+    position:fixed; left:50%; bottom:calc(212px + env(safe-area-inset-bottom)); transform:translate(-50%,10px);
+    background:rgba(8,16,13,.94); border:2px solid #ffe066; color:#fff;
+    font-family:'Galmuri11'; font-size:14px; padding:10px 15px; border-radius:12px; z-index:85;
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;
+    white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; box-shadow:0 4px 0 rgba(0,0,0,.5);
+  }
+  #toast.show{ opacity:1; transform:translate(-50%,0); }
+  html[data-wide] #toast{ bottom:calc(196px + env(safe-area-inset-bottom)); font-size:16px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ===== DESKTOP SIDEBAR ===== -->
+  <aside id="sidebar" aria-label="게임 정보">
+    <div class="brand-strip">
+      <span class="brand-logo-chip"><img src="ssap-logo.png" alt="SSAP &amp; SSAP 2030 GOLF 로고"></span>
+      <span class="brand-txt"><b>SSAP &amp; SSAP <em>404</em></b><span>여의도 Ivy 골프존</span></span>
+    </div>
+    <div id="blindBanner" class="blind-banner small">파3 티오프</div>
+    <div class="panel blind-panel">
+      <div id="blindBadge" class="blind-badge small">PAR 3<br>TEE OFF</div>
+      <div class="blind-right">
+        <div class="blind-lab">최소 득점:</div>
+        <div class="blind-target">
+          <svg class="chip-ico big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f4f7fa" stroke="#d62c3e" stroke-width="3" stroke-dasharray="4.2 3"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#d62c3e" stroke-width="2"/></svg>
+          <span id="targetVal">300</span>
+        </div>
+        <div class="blind-reward">상금: <span id="rewardVal">$3</span></div>
+      </div>
+    </div>
+    <div id="bossNote" class="panel boss-panel" hidden></div>
+    <div class="panel score-panel">
+      <div class="sp-lbl">라운드<br>점수</div>
+      <div class="sp-val">
+        <svg class="chip-ico big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f4f7fa" stroke="#d62c3e" stroke-width="3" stroke-dasharray="4.2 3"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#d62c3e" stroke-width="2"/></svg>
+        <span id="roundScoreVal">0</span>
+      </div>
+    </div>
+    <div class="panel hand-panel">
+      <div class="hp-name-row"><span id="handNameSide" class="hp-name">카드 선택</span><span id="handLvSide" class="hp-lv"></span></div>
+      <div class="hp-nums"><div class="chipbox" id="chipsSide">—</div><span class="hp-x">×</span><div class="multbox" id="multSide">—</div></div>
+    </div>
+    <div class="side-grid">
+      <button class="side-btn btn-red run-info" id="runInfoBtn">런<br>정보</button>
+      <div class="stat hand-stat"><span class="lbl">핸드</span><span class="val blue" id="handsVal">4</span></div>
+      <div class="stat disc-stat"><span class="lbl">버리기</span><span class="val red" id="discardsVal">3</span></div>
+      <div class="stat money-stat">
+        <svg class="chip-ico big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f4f7fa" stroke="#e0a90c" stroke-width="3" stroke-dasharray="4.2 3"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#e0a90c" stroke-width="2"/></svg>
+        <span class="val gold" id="moneyVal">$4</span>
+      </div>
+      <button class="side-btn btn-amber opt-btn" id="optionsBtn">옵션</button>
+      <div class="stat ante-stat"><span class="lbl">앤티</span><span class="val" id="anteVal">1</span></div>
+      <div class="stat round-stat"><span class="lbl">라운드</span><span class="val" id="roundVal">1</span></div>
+    </div>
+    <div class="side-minor">
+      <button class="rank-btn" id="rankBtn" aria-label="쌉앤쌉 랭킹">🏆 쌉앤쌉 랭킹</button>
+      <button class="js-speed" id="speedBtn" aria-label="점수 연출 속도">⏩ ×1</button>
+      <button class="js-mute" id="muteBtn" aria-label="효과음 토글">♪</button>
+    </div>
+  </aside>
+
+  <!-- ===== STAGE (mobile top + table) ===== -->
+  <div id="stage">
+    <header id="mtop" class="mtop">
+      <div class="m-brand">
+        <span class="brand-logo-chip"><img src="ssap-logo.png" alt="SSAP &amp; SSAP 2030 GOLF 로고"></span>
+        <span class="brand-txt"><b>SSAP &amp; SSAP <em>404</em></b><span>여의도 Ivy 골프존</span></span>
+        <span class="m-money" id="mMoney">$4</span>
+      </div>
+      <div class="m-row">
+        <span id="mBlindPill" class="m-blind small">파3 티오프</span>
+        <span class="m-target">
+          <svg class="chip-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f4f7fa" stroke="#d62c3e" stroke-width="3" stroke-dasharray="4.2 3"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#d62c3e" stroke-width="2"/></svg>
+          <b id="mTarget">300</b>
+        </span>
+        <span class="spacer"></span>
+        <button class="mini-btn" id="mRunBtn" aria-label="런 정보">정보</button>
+        <button class="mini-btn lime" id="mRankBtn" aria-label="쌉앤쌉 랭킹">🏆</button>
+        <button class="mini-btn" id="mOptBtn" aria-label="옵션">⚙</button>
+        <button class="mini-btn js-mute" id="mMuteBtn" aria-label="효과음 토글">♪</button>
+        <button class="mini-btn js-speed" id="mSpeedBtn" aria-label="점수 연출 속도">⏩×1</button>
+      </div>
+      <div class="m-scoreline">
+        <div class="m-score">
+          <div class="m-score-top"><span class="lbl">라운드 점수</span><b id="mScore">0</b><span class="tgt">/ <span id="mTarget2">300</span></span></div>
+          <div class="m-bar"><i id="mBar"></i></div>
+        </div>
+        <div class="m-preview">
+          <div class="mh-name" id="mHandName">카드 선택</div>
+          <div class="mh-nums"><span class="chipbox sm" id="mChips">—</span><span class="mx">×</span><span class="multbox sm" id="mMult">—</span></div>
+        </div>
+      </div>
+      <div id="mBoss" class="m-boss" hidden></div>
+    </header>
+
+    <div id="mjokers"></div>
+
+    <section id="table" aria-label="테이블">
+      <div class="felt" aria-hidden="true"></div>
+      <div class="felt-swirl s1" aria-hidden="true"></div>
+      <div class="felt-swirl s2" aria-hidden="true"></div>
+      <div class="felt-vig" aria-hidden="true"></div>
+
+      <div id="jokerBar" aria-label="조커 슬롯"></div>
+
+      <div id="playZone">
+        <div id="pvBoard" class="pv-board" hidden>
+          <div id="pvHandName" class="pv-handname"></div>
+          <div class="pv-nums">
+            <div class="chipbox" id="pvChips">0</div>
+            <span class="pv-x">×</span>
+            <div class="multbox" id="pvMult">0</div>
+            <div class="pv-total" id="pvTotal"></div>
+          </div>
+        </div>
+        <div id="playedCards" class="played-cards"></div>
+        <button id="skipBtn" hidden>건너뛰기 ⏩</button>
+      </div>
+
+      <div id="handZone" class="hand-zone">
+        <div id="handCards" class="hand-cards"></div>
+        <div id="handCount" class="hand-count">8/8</div>
+      </div>
+
+      <div id="controls">
+        <button id="btnPlay" aria-label="핸드 플레이">핸드 플레이</button>
+        <div class="sort-box">
+          <div class="sort-title">핸드 정렬</div>
+          <div class="sort-btns">
+            <button id="sortRank">랭크</button>
+            <button id="sortSuit">수트</button>
+          </div>
+        </div>
+        <button id="btnDiscard" aria-label="버리기">버리기</button>
+      </div>
+      <div id="mCounters"></div>
+      <button id="deckStack" aria-label="남은 덱 보기">
+        <span class="deck-back"><img src="ssap-logo.png" alt=""></span>
+        <span class="deck-count-lbl" id="deckCountLbl">44/52</span>
+      </button>
+    </section>
+  </div>
+</div>
+
+<div id="overlay" role="dialog" aria-modal="true">
+  <div id="sheet" class="sheet"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   SSAP & SSAP 404 포커 · 여의도 Ivy 골프존
+   Balatro-style poker deckbuilder (single file, offline-capable)
+   ================================================================ */
+const ONLINE = true; /* web version — 회원가입·쌉앤쌉 랭킹 (api/config + Supabase) */
+
+/* ---------- constants ---------- */
+const SUITS = {
+  S:{sym:'♠', name:'스페이드', order:0},
+  H:{sym:'♥', name:'하트', order:1},
+  D:{sym:'♦', name:'다이아몬드', order:2},
+  C:{sym:'♣', name:'클로버', order:3}
+};
+const SUIT_KEYS = ['S','H','D','C'];
+const RANK_LABEL = {11:'J',12:'Q',13:'K',14:'A'};
+const rankLabel = r => RANK_LABEL[r] || String(r);
+const cardChip = r => r === 14 ? 11 : (r >= 11 ? 10 : r);
+
+const HAND_ORDER = ['high','pair','two_pair','three','straight','flush','full_house','four','straight_flush'];
+const HAND_LIST = [
+  {key:'high', name:'하이 카드', chips:5, mult:1, upChips:10, upMult:1, planet:'수성'},
+  {key:'pair', name:'원 페어', chips:10, mult:2, upChips:15, upMult:1, planet:'금성'},
+  {key:'two_pair', name:'투 페어', chips:20, mult:2, upChips:20, upMult:1, planet:'지구'},
+  {key:'three', name:'쓰리 오브 어 카인드', chips:30, mult:3, upChips:20, upMult:2, planet:'화성'},
+  {key:'straight', name:'스트레이트', chips:30, mult:4, upChips:30, upMult:3, planet:'목성'},
+  {key:'flush', name:'플러시', chips:35, mult:4, upChips:15, upMult:2, planet:'토성'},
+  {key:'full_house', name:'풀 하우스', chips:40, mult:4, upChips:25, upMult:2, planet:'천왕성'},
+  {key:'four', name:'포 오브 어 카인드', chips:60, mult:7, upChips:30, upMult:3, planet:'해왕성'},
+  {key:'straight_flush', name:'스트레이트 플러시', chips:100, mult:8, upChips:40, upMult:4, planet:'명왕성'}
+];
+const HAND_MAP = {}; HAND_LIST.forEach(h => HAND_MAP[h.key] = h);
+
+const PLANETS = {
+  high:{name:'수성', glyph:'☿'}, pair:{name:'금성', glyph:'♀'}, two_pair:{name:'지구', glyph:'⊕'},
+  three:{name:'화성', glyph:'♂'}, straight:{name:'목성', glyph:'♃'}, flush:{name:'토성', glyph:'♄'},
+  full_house:{name:'천왕성', glyph:'♅'}, four:{name:'해왕성', glyph:'♆'}, straight_flush:{name:'명왕성', glyph:'♇'}
+};
+
+const TAROTS = {
+  bonus:{name:'힘의 타로', glyph:'＋', c1:'#3ecf8e', c2:'#146b4a', desc:'무작위 카드 2장에 보너스 강화 (+30 칩) 부여'},
+  mult:{name:'연인의 타로', glyph:'×', c1:'#ff6482', c2:'#8a1c40', desc:'무작위 카드 2장에 멀티 강화 (+4 배수) 부여'},
+  glass:{name:'유리의 타로', glyph:'◇', c1:'#7fe3ff', c2:'#1c6e9a', desc:'무작위 카드 1장을 유리 카드로 (득점 시 ×2 배수, 1/4 확률로 파괴)'}
+};
+
+const JOKERS = {
+  joker:      {id:'joker',      name:'기본 조커',     glyph:'★', c1:'#d9432f', c2:'#22307a', cost:2, desc:'항상 +4 배수'},
+  heart:      {id:'heart',      name:'하트 애호가',   glyph:'♥', c1:'#ff5d73', c2:'#8e1f3a', cost:4, desc:'득점한 ♥ 카드 1장당 +3 배수'},
+  diamond:    {id:'diamond',    name:'다이아 백작',   glyph:'♦', c1:'#f08a2e', c2:'#8a3c12', cost:4, desc:'득점한 ♦ 카드 1장당 +25 칩'},
+  spade:      {id:'spade',      name:'스페이드 기사', glyph:'♠', c1:'#3f5f9e', c2:'#16213e', cost:4, desc:'득점한 ♠ 카드 1장당 +25 칩'},
+  club:       {id:'club',       name:'클로버 신사',   glyph:'♣', c1:'#2fa76a', c2:'#0f4a2c', cost:4, desc:'득점한 ♣ 카드 1장당 +2 배수'},
+  face:       {id:'face',       name:'페이스 마스터', glyph:'♛', c1:'#8a4fe0', c2:'#3a1b6e', cost:4, desc:'득점한 J/Q/K 1장당 +30 칩'},
+  ace:        {id:'ace',        name:'에이스 헌터',   glyph:'A', c1:'#e0b026', c2:'#6a4a08', cost:4, desc:'득점한 A 1장당 +20 칩, +2 배수'},
+  pair:       {id:'pair',       name:'멀리건 찬스',   glyph:'↺', c1:'#22a699', c2:'#0d4f52', cost:4, desc:'페어 이상 족보면 +8 배수 (한 번 더!)'},
+  flush:      {id:'flush',      name:'버디 찬스',     glyph:'⛳', c1:'#2f9be0', c2:'#124a8a', cost:5, desc:'플러시 계열 족보면 ×2 배수'},
+  straight:   {id:'straight',   name:'홀인원 배수',   glyph:'◎', c1:'#e0602a', c2:'#7a2808', cost:5, desc:'스트레이트 계열 족보면 +10 배수'},
+  saver:      {id:'saver',      name:'캐디의 조언',   glyph:'$', c1:'#3fae6b', c2:'#155232', cost:4, desc:'남은 버리기 1회당 +4 배수'},
+  highroller: {id:'highroller', name:'하이롤러',       glyph:'$$', c1:'#d4a017', c2:'#5a3e05', cost:5, desc:'보유 $5당 +2 배수'},
+  last:       {id:'last',       name:'라스트 스탠드', glyph:'!', c1:'#e33b4e', c2:'#5a0f1a', cost:5, desc:'남은 핸드가 1회일 때 ×3 배수'},
+  piggy:      {id:'piggy',      name:'티끌 모아',     glyph:'+$', c1:'#2a9d8f', c2:'#0e403c', cost:4, desc:'블라인드 클리어 시 +$2'},
+  evenpar:    {id:'evenpar',    name:'이븐파 페이스', glyph:'＝', c1:'#5cc43b', c2:'#1b5a16', cost:4, desc:'라운드 점수가 최소 득점의 절반 이상이면 +12 배수'},
+  bogey:      {id:'bogey',      name:'보기 플레이',   glyph:'◐', c1:'#7b8c4f', c2:'#2e3a18', cost:4, desc:'득점 카드가 3장 이하일 때 +8 배수'}
+};
+const JOKER_IDS = Object.keys(JOKERS);
+
+const BOSSES = [
+  {id:'ob',        name:'OB 해저드',   suit:'S', desc:'♠ 스페이드 카드는 OB! 득점하지 못합니다.'},
+  {id:'water',     name:'워터 해저드', suit:'H', desc:'♥ 하트 카드는 물에 빠져 득점하지 못합니다.'},
+  {id:'bunker',    name:'벙커 트랩',   suit:'D', desc:'♦ 다이아몬드 카드는 벙커에 빠져 득점하지 못합니다.'},
+  {id:'rough',     name:'러프 함정',   suit:'C', desc:'♣ 클로버 카드는 러프에 빠져 득점하지 못합니다.'},
+  {id:'three-putt',name:'3퍼트 저주',  hands:-1, desc:'집중력이 흔들려 이번 라운드는 핸드가 1회 적습니다.'},
+  {id:'nocaddy',   name:'캐디 부재',   discards:0, desc:'캐디가 없어 이번 라운드는 버리기를 쓸 수 없습니다.'}
+];
+
+const BLIND_META = {
+  small:{ key:'small', name:'파3 티오프', badge:'PAR 3\nTEE OFF', reward:3, short:'파3 티오프' },
+  big:  { key:'big',   name:'파4 어프로치', badge:'PAR 4\nAPPROACH', reward:4, short:'파4 어프로치' },
+  boss: { key:'boss',  name:'보스 블라인드', badge:'BOSS\nBLIND', reward:5, short:'보스 블라인드' }
+};
+
+const TARGETS = {
+  small:[300,800,2000,5000,11000,20000,35000,50000],
+  big:[450,1200,3000,7500,16500,30000,52500,75000],
+  boss:[600,1600,4000,10000,22000,40000,70000,100000]
+};
+
+const PIPS = {
+  2:[[50,10],[50,90]],
+  3:[[50,10],[50,50],[50,90]],
+  4:[[23,10],[77,10],[23,90],[77,90]],
+  5:[[23,10],[77,10],[50,50],[23,90],[77,90]],
+  6:[[23,10],[77,10],[23,50],[77,50],[23,90],[77,90]],
+  7:[[23,10],[77,10],[50,30],[23,50],[77,50],[23,90],[77,90]],
+  8:[[23,10],[77,10],[50,30],[23,50],[77,50],[50,70],[23,90],[77,90]],
+  9:[[23,8],[77,8],[23,36],[77,36],[50,50],[23,64],[77,64],[23,92],[77,92]],
+  10:[[23,8],[77,8],[50,22],[23,36],[77,36],[23,64],[77,64],[50,78],[23,92],[77,92]]
+};
+
+/* ---------- utils ---------- */
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('en-US');
+const shuffleArr = arr => { for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- storage keys ---------- */
+const RUN_KEY = 'balatro404_run';
+const BEST_KEY = 'balatro404_best';
+const MUTE_KEY = 'balatro404_mute';
+const SPEED_KEY = 'balatro404_speed';
+const NICK_KEY = 'balatro404_nick';
+const SESSION_KEY = 'ssap404_session';
+
+/* ---------- sound ---------- */
+let muted = false;
+let audioCtx = null;
+function getAC(){
+  if (muted) return null;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx){ try { audioCtx = new AC(); } catch(e){ return null; } }
+  if (audioCtx.state === 'suspended'){ try { audioCtx.resume().catch(() => {}); } catch(e){} }
+  return audioCtx;
+}
+function tone(freq, dur, type, vol, delay, slideTo){
+  const ac = getAC(); if (!ac) return;
+  try {
+    const t0 = ac.currentTime + (delay || 0);
+    const o = ac.createOscillator(); const g = ac.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.045, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch(e){}
+}
+function sfx(name){
+  if (muted) return;
+  if (!(window.AudioContext || window.webkitAudioContext)) return;
+  switch(name){
+    case 'select': tone(560, .05, 'square', .045, 0, 760); break;
+    case 'deselect': tone(420, .05, 'square', .035, 0, 300); break;
+    case 'error': tone(150, .12, 'sawtooth', .05, 0, 110); break;
+    case 'play': tone(260, .09, 'triangle', .05, 0, 620); break;
+    case 'chip': tone(880, .045, 'square', .03); tone(1170, .045, 'square', .025, .04); break;
+    case 'joker': tone(660, .06, 'square', .04); tone(990, .06, 'square', .035, .06); tone(1320, .08, 'square', .03, .12); break;
+    case 'glass': tone(1400, .1, 'sine', .05, 0, 2200); break;
+    case 'score': tone(740, .09, 'square', .045); tone(1100, .14, 'square', .04, .09); break;
+    case 'win': [523,659,784,1047].forEach((f,i) => tone(f, .14, 'square', .045, i * .11)); break;
+    case 'lose': [392,330,262,196].forEach((f,i) => tone(f, .18, 'sawtooth', .045, i * .14)); break;
+    case 'buy': tone(880, .07, 'square', .045); tone(1320, .14, 'square', .045, .07); break;
+    case 'discard': tone(500, .08, 'triangle', .04, 0, 220); break;
+    case 'sort': tone(600, .04, 'square', .035); break;
+    case 'open': tone(520, .05, 'square', .03); break;
+    case 'start': [392,523,659].forEach((f,i) => tone(f, .1, 'square', .04, i * .08)); break;
+    case 'reroll': tone(700, .06, 'square', .04, 0, 980); break;
+  }
+}
+
+/* ---------- game state ---------- */
+let S = null;
+let busy = false;
+let overlayKind = null;
+let speedMul = 1;
+let skipAnim = false;
+let skipWaiters = [];
+let confirmNewRun = false;
+
+function fastSleep(ms){
+  if (skipAnim) return Promise.resolve();
+  return new Promise(res => {
+    const done = () => { clearTimeout(t); skipWaiters = skipWaiters.filter(f => f !== done); res(); };
+    const t = setTimeout(done, Math.max(16, ms / speedMul));
+    skipWaiters.push(done);
+  });
+}
+function skipScoring(){
+  if (!busy) return;
+  skipAnim = true;
+  skipWaiters.slice().forEach(f => f());
+}
+
+function loadBest(){
+  try {
+    const raw = localStorage.getItem(BEST_KEY);
+    if (!raw) return null;
+    const b = JSON.parse(raw);
+    if (!b || typeof b !== 'object') return null;
+    return b;
+  } catch(e){ return null; }
+}
+function updateBest(){
+  let best = loadBest() || {ante:0, blindIdx:0, roundScore:0, bestHandName:'', bestHandScore:0, updatedAt:0};
+  const prev = JSON.stringify([best.ante, best.blindIdx, best.roundScore, best.bestHandScore]);
+  const bw = (S.ante || 1) * 3 + (S.blindIdx || 0);
+  const pbw = (best.ante || 0) * 3 + (best.blindIdx || 0);
+  if (bw > pbw){ best.ante = S.ante; best.blindIdx = S.blindIdx; }
+  if ((S.roundScore || 0) > (best.roundScore || 0)) best.roundScore = S.roundScore;
+  if (S.stats && S.stats.bestHand && S.stats.bestHand.score > (best.bestHandScore || 0)){
+    best.bestHandScore = S.stats.bestHand.score;
+    best.bestHandName = S.stats.bestHand.name;
+  }
+  const now = JSON.stringify([best.ante, best.blindIdx, best.roundScore, best.bestHandScore]);
+  if (now !== prev) best.updatedAt = Date.now();
+  try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch(e){}
+  if (now !== prev) cloudAutoSubmit();
+  return best;
+}
+function save(){
+  try { localStorage.setItem(RUN_KEY, JSON.stringify(S)); } catch(e){}
+}
+function loadRun(){
+  try {
+    const raw = localStorage.getItem(RUN_KEY) || localStorage.getItem('balatro404_run_v2');
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (!o || o.v !== 1 || !Array.isArray(o.deck) || o.deck.length !== 52 || !Array.isArray(o.drawOrder) || !Array.isArray(o.hand)) return null;
+    return o;
+  } catch(e){ return null; }
+}
+function normalizeState(){
+  if (!S.levels) S.levels = {};
+  HAND_ORDER.forEach(k => { if (!S.levels[k]) S.levels[k] = 1; });
+  S.destroyed = S.destroyed || [];
+  S.discard = S.discard || [];
+  S.played = [];
+  S.jokers = S.jokers || [];
+  S.stats = Object.assign({handsPlayed:0, discardsUsed:0, bestHand:null, totalEarned:0}, S.stats || {});
+  S.sortMode = S.sortMode === 'suit' ? 'suit' : 'rank';
+  if (S.stage !== 'play'){ S.selected = []; }
+  else {
+    if (!Array.isArray(S.selected)) S.selected = [];
+    S.selected = S.selected.filter(id => S.hand.includes(id));
+  }
+  if (!Array.isArray(S.bossOrder) || !S.bossOrder.length) S.bossOrder = shuffleArr(BOSSES.map(b => b.id));
+}
+
+/* ---------- blind / deck helpers ---------- */
+function blindTarget(ante, idx){
+  const t = idx === 0 ? 'small' : idx === 1 ? 'big' : 'boss';
+  const arr = TARGETS[t];
+  if (ante <= 8) return arr[ante - 1];
+  return Math.round(arr[7] * Math.pow(1.7, ante - 8) / 100) * 100;
+}
+function currentBlind(){
+  const type = ['small','big','boss'][S.blindIdx];
+  const meta = BLIND_META[type];
+  let boss = null;
+  if (S.blindIdx === 2){
+    const bid = S.bossOrder[(S.ante - 1) % S.bossOrder.length];
+    boss = BOSSES.find(b => b.id === bid) || BOSSES[0];
+  }
+  return {
+    type, meta, boss,
+    name: type === 'boss' ? (boss ? boss.name : meta.name) : meta.name,
+    fullName: type === 'boss' ? ('보스 · ' + (boss ? boss.name : '')) : meta.name,
+    target: blindTarget(S.ante, S.blindIdx),
+    reward: meta.reward
+  };
+}
+function nextBlindInfo(){
+  let ante = S.ante, idx = S.blindIdx;
+  if (idx === 2){ ante++; idx = 0; } else idx++;
+  const type = ['small','big','boss'][idx];
+  let label = BLIND_META[type].name;
+  if (idx === 2){
+    const bid = S.bossOrder[(ante - 1) % S.bossOrder.length];
+    const b = BOSSES.find(x => x.id === bid);
+    if (b) label = '보스 · ' + b.name;
+  }
+  return {ante, idx, label: `${ante}앤티 ${label}`};
+}
+function setupBlind(){
+  const b = currentBlind();
+  S.handsLeft = 4 + (((b.boss && b.boss.hands) || 0));
+  S.discardsLeft = (b.boss && b.boss.discards !== undefined) ? b.boss.discards : 3;
+  S.roundScore = 0;
+  S.selected = [];
+}
+function cardById(id){ return S.deck.find(c => c.id === id); }
+function drawCards(n){
+  for (let i = 0; i < n; i++){
+    if (S.drawOrder.length === 0) reshuffle();
+    if (S.drawOrder.length === 0) break;
+    const id = S.drawOrder.shift();
+    S.hand.push(id);
+  }
+  applySort();
+}
+function reshuffle(){
+  const pool = S.discard.slice();
+  if (!pool.length) return;
+  shuffleArr(pool);
+  S.drawOrder = pool;
+  S.discard = [];
+  toast('덱을 다시 섞었습니다');
+}
+function applySort(){
+  const sm = S.sortMode;
+  S.hand.sort((a, b) => {
+    const ca = cardById(a), cb = cardById(b);
+    if (sm === 'suit'){
+      if (ca.s !== cb.s) return SUITS[ca.s].order - SUITS[cb.s].order;
+      return cb.r - ca.r;
+    }
+    if (ca.r !== cb.r) return cb.r - ca.r;
+    return SUITS[ca.s].order - SUITS[cb.s].order;
+  });
+}
+
+/* ---------- hand evaluation ---------- */
+function evaluate(ids){
+  const cards = ids.map(cardById);
+  const n = cards.length;
+  const rankCount = {};
+  cards.forEach(c => { rankCount[c.r] = (rankCount[c.r] || 0) + 1; });
+  const groups = Object.keys(rankCount).map(r => ({r: +r, n: rankCount[r]})).sort((a, b) => b.n - a.n || b.r - a.r);
+  const hasPair = !!(groups[0] && groups[0].n >= 2);
+  const isFlush = n === 5 && cards.every(c => c.s === cards[0].s);
+  let isStraight = false;
+  if (n === 5 && groups.length === 5){
+    const rs = groups.map(g => g.r).sort((a, b) => a - b);
+    if (rs[4] - rs[0] === 4 || rs.join(',') === '2,3,4,5,14') isStraight = true;
+  }
+  let key = 'high';
+  if (isStraight && isFlush) key = 'straight_flush';
+  else if (groups[0] && groups[0].n === 4) key = 'four';
+  else if (groups[0] && groups[0].n === 3 && groups[1] && groups[1].n === 2) key = 'full_house';
+  else if (isFlush) key = 'flush';
+  else if (isStraight) key = 'straight';
+  else if (groups[0] && groups[0].n === 3) key = 'three';
+  else if (groups[0] && groups[0].n === 2 && groups[1] && groups[1].n === 2) key = 'two_pair';
+  else if (hasPair) key = 'pair';
+  let scoringIds = [];
+  if (key === 'straight_flush' || key === 'straight' || key === 'flush' || key === 'full_house'){
+    scoringIds = cards.map(c => c.id);
+  } else if (key === 'four' || key === 'three' || key === 'pair'){
+    const r = groups[0].r;
+    scoringIds = cards.filter(c => c.r === r).map(c => c.id);
+  } else if (key === 'two_pair'){
+    const r1 = groups[0].r, r2 = groups[1].r;
+    scoringIds = cards.filter(c => c.r === r1 || c.r === r2).map(c => c.id);
+  } else {
+    let hi = cards[0];
+    for (const c of cards) if (c.r > hi.r) hi = c;
+    scoringIds = hi ? [hi.id] : [];
+  }
+  return {key, scoringIds, hasPair, n};
+}
+function handBase(key, lvl){
+  const h = HAND_MAP[key];
+  return { chips: h.chips + (lvl - 1) * h.upChips, mult: h.mult + (lvl - 1) * h.upMult };
+}
+function computeScore(ids){
+  const ev = evaluate(ids);
+  const lvl = S.levels[ev.key] || 1;
+  const base = handBase(ev.key, lvl);
+  let chips = base.chips, mult = base.mult;
+  const b = currentBlind();
+  const debuffSuit = (b.boss && b.boss.suit) ? b.boss.suit : null;
+  const target = b.target;
+  const steps = [];
+  for (const id of ids){
+    if (!ev.scoringIds.includes(id)) continue;
+    const c = cardById(id);
+    const isDeb = !!(debuffSuit && c.s === debuffSuit);
+    const step = {kind:'card', id, debuffed: isDeb, chips: 0, mult: 0, xmult: 0, triggers: []};
+    if (!isDeb){
+      step.chips += cardChip(c.r);
+      if (c.enh === 'bonus') step.chips += 30;
+      if (c.enh === 'mult') step.mult += 4;
+      S.jokers.forEach((j, ji) => {
+        let dc = 0, dm = 0;
+        switch(j.id){
+          case 'heart': if (c.s === 'H') dm = 3; break;
+          case 'spade': if (c.s === 'S') dc = 25; break;
+          case 'diamond': if (c.s === 'D') dc = 25; break;
+          case 'club': if (c.s === 'C') dm = 2; break;
+          case 'face': if (c.r >= 11 && c.r <= 13) dc = 30; break;
+          case 'ace': if (c.r === 14){ dc = 20; dm = 2; } break;
+        }
+        if (dc || dm){ step.triggers.push({ji, key: j.id, chips: dc, mult: dm}); step.chips += dc; step.mult += dm; }
+      });
+      chips += step.chips; mult += step.mult;
+      if (c.enh === 'glass'){ step.xmult = 2; mult *= 2; }
+    }
+    steps.push(step);
+  }
+  S.jokers.forEach((j, ji) => {
+    let dc = 0, dm = 0, xm = 1;
+    switch(j.id){
+      case 'joker': dm = 4; break;
+      case 'pair': if (ev.hasPair) dm = 8; break;
+      case 'flush': if (ev.key === 'flush' || ev.key === 'straight_flush') xm = 2; break;
+      case 'straight': if (ev.key === 'straight' || ev.key === 'straight_flush') dm = 10; break;
+      case 'saver': dm = (S.discardsLeft || 0) * 4; break;
+      case 'highroller': dm = Math.floor((S.money || 0) / 5) * 2; break;
+      case 'last': if (S.handsLeft === 1) xm = 3; break;
+      case 'evenpar': if (S.roundScore >= target / 2) dm = 12; break;
+      case 'bogey': if (ev.scoringIds.length <= 3) dm = 8; break;
+    }
+    if (dc || dm || xm > 1){
+      chips += dc; mult += dm; mult *= xm;
+      steps.push({kind:'joker', ji, key: j.id, chips: dc, mult: dm, xmult: xm});
+    }
+  });
+  const total = Math.floor(chips * mult);
+  return {ev, key: ev.key, name: HAND_MAP[ev.key].name, lvl, chips, mult, total, steps, base};
+}
+
+/* ---------- new run / round flow ---------- */
+function newRun(silent){
+  const deck = [];
+  for (const s of SUIT_KEYS){
+    for (let r = 2; r <= 14; r++){
+      deck.push({id: s + r, r: r, s: s, enh: null, gone: false});
+    }
+  }
+  const order = shuffleArr(deck.map(c => c.id));
+  const bossOrder = shuffleArr(BOSSES.map(b => b.id));
+  const levels = {}; HAND_ORDER.forEach(k => levels[k] = 1);
+  S = {
+    v: 1, ante: 1, blindIdx: 0, bossOrder, money: 4,
+    deck, drawOrder: order, hand: [], discard: [], destroyed: [], played: [],
+    jokers: [], levels, shop: null, stage: 'play',
+    handsLeft: 4, discardsLeft: 3, roundScore: 0, selected: [], sortMode: 'rank',
+    stats: {handsPlayed: 0, discardsUsed: 0, bestHand: null, totalEarned: 0}
+  };
+  setupBlind();
+  drawCards(8);
+  busy = false; skipAnim = false; overlayKind = null;
+  $('overlay').classList.remove('show');
+  $('sheet').innerHTML = '';
+  renderAll();
+  if (!silent) save();
+}
+function startNewRun(){
+  confirmNewRun = false;
+  overlayKind = null;
+  $('overlay').classList.remove('show'); $('sheet').innerHTML = '';
+  newRun(false);
+  sfx('start');
+}
+function setSort(mode){
+  if (busy || !S) return;
+  S.sortMode = mode === 'suit' ? 'suit' : 'rank';
+  applySort();
+  sfx('sort');
+  renderHand();
+  renderSortButtons();
+  save();
+}
+function renderSortButtons(){
+  $('sortRank').classList.toggle('on', S.sortMode === 'rank');
+  $('sortSuit').classList.toggle('on', S.sortMode === 'suit');
+}
+
+function toggleSelect(id){
+  if (busy || S.stage !== 'play' || !S.hand.includes(id)) return;
+  const i = S.selected.indexOf(id);
+  if (i >= 0){
+    S.selected.splice(i, 1);
+    sfx('deselect');
+  } else {
+    if (S.selected.length >= 5){
+      toast('최대 5장까지 선택할 수 있습니다');
+      sfx('error');
+      return;
+    }
+    S.selected.push(id);
+    sfx('select');
+  }
+  const el = $('handCards').querySelector('.card[data-id="' + id + '"]');
+  if (el) el.classList.toggle('sel', S.selected.includes(id));
+  updatePreview();
+  save();
+}
+
+function discardSelected(){
+  if (busy || S.stage !== 'play') return;
+  if (S.discardsLeft <= 0){ toast('버리기를 모두 사용했습니다'); sfx('error'); return; }
+  if (S.selected.length === 0){ toast('버릴 카드를 선택하세요'); sfx('error'); return; }
+  const ids = S.hand.filter(id => S.selected.includes(id));
+  S.hand = S.hand.filter(id => !ids.includes(id));
+  ids.forEach(id => S.discard.push(id));
+  S.discardsLeft--;
+  S.stats.discardsUsed++;
+  S.selected = [];
+  drawCards(8 - S.hand.length);
+  sfx('discard');
+  renderAll();
+  save();
+}
+
+function popup(el, text, cls){
+  if (!el) return;
+  const sp = document.createElement('span');
+  sp.className = 'pop ' + (cls || 'chip');
+  sp.textContent = text;
+  el.appendChild(sp);
+  setTimeout(() => { try { sp.remove(); } catch(e){} }, 820);
+}
+function pulseJoker(ji, txt, cls){
+  const el = $('jokerBar').querySelector('[data-joker="' + ji + '"]');
+  if (!el) return;
+  el.classList.remove('trig'); void el.offsetWidth; el.classList.add('trig');
+  if (txt) popup(el, txt, cls);
+}
+function scoreBoxSet(chips, mult, name, lvl){
+  const c = fmt(chips), m = fmt(mult);
+  $('pvChips').textContent = c; $('pvMult').textContent = m;
+  $('chipsSide').textContent = c; $('multSide').textContent = m;
+  $('mChips').textContent = c; $('mMult').textContent = m;
+  if (name){
+    $('handNameSide').textContent = name;
+    $('handLvSide').textContent = lvl ? 'Lv.' + lvl : '';
+    $('mHandName').textContent = lvl ? (name + ' Lv.' + lvl) : name;
+  }
+  bump($('pvChips')); bump($('pvMult'));
+}
+function bump(el){ if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+function updatePvShow(ids, res){
+  $('pvBoard').hidden = false;
+  $('pvHandName').innerHTML = esc(res.name) + ' <span>Lv.' + res.lvl + '</span>';
+  const tot = $('pvTotal'); tot.textContent = ''; tot.classList.remove('show');
+  $('playedCards').innerHTML = ids.map(id => cardHTML(id, 'inplay')).join('');
+  scoreBoxSet(res.base.chips, res.base.mult, res.name, res.lvl);
+}
+function showPvTotal(total){
+  const tot = $('pvTotal');
+  tot.textContent = '= ' + fmt(total);
+  tot.classList.add('show');
+}
+function clearPlayZone(){
+  $('playedCards').innerHTML = '';
+  $('pvBoard').hidden = true;
+  $('pvTotal').classList.remove('show');
+  $('skipBtn').hidden = true;
+}
+
+async function playSelected(){
+  if (busy || S.stage !== 'play' || S.handsLeft <= 0) return;
+  if (S.selected.length === 0){ toast('먼저 카드를 선택하세요'); sfx('error'); return; }
+  busy = true; skipAnim = false; updateButtons();
+  const playedIds = S.hand.filter(id => S.selected.includes(id)).slice(0, 5);
+  S.selected = [];
+  const res = computeScore(playedIds);
+  S.hand = S.hand.filter(id => !playedIds.includes(id));
+  S.stats.handsPlayed++;
+  renderHand(); renderJokers(); renderDeckStack(); renderSortButtons();
+  updatePvShow(playedIds, res);
+  $('skipBtn').hidden = false;
+  updateButtons();
+  sfx('play');
+  await fastSleep(280);
+  let chips = res.base.chips, mult = res.base.mult;
+  scoreBoxSet(chips, mult, res.name, res.lvl);
+  await fastSleep(170);
+  for (const st of res.steps){
+    if (st.kind === 'card'){
+      const el = $('playedCards').querySelector('.card[data-id="' + st.id + '"]');
+      if (st.debuffed){
+        if (el){ el.classList.add('debuff-hit'); popup(el, '봉쇄!', 'grey'); }
+        sfx('error');
+        await fastSleep(220); continue;
+      }
+      if (el) el.classList.add('scoring');
+      if (st.chips){ chips += st.chips; scoreBoxSet(chips, mult, res.name, res.lvl); if (el) popup(el, '+' + fmt(st.chips), 'chip'); }
+      if (st.mult){ mult += st.mult; scoreBoxSet(chips, mult, res.name, res.lvl); if (el) popup(el, '+' + fmt(st.mult), 'mult'); }
+      for (const tg of st.triggers){
+        if (tg.chips) pulseJoker(tg.ji, '+' + fmt(tg.chips), 'chip');
+        if (tg.mult) pulseJoker(tg.ji, '+' + fmt(tg.mult), 'mult');
+        sfx('joker');
+      }
+      if (st.xmult){ mult *= st.xmult; scoreBoxSet(chips, mult, res.name, res.lvl); if (el) popup(el, '×' + st.xmult, 'gold'); sfx('glass'); }
+      else if (st.chips || st.mult) sfx('chip');
+      await fastSleep(245);
+    } else {
+      let txt = '', cls = 'mult';
+      if (st.xmult > 1 && st.mult){ txt = '+' + fmt(st.mult) + ' ×' + st.xmult; cls = 'gold'; }
+      else if (st.xmult > 1){ txt = '×' + st.xmult; cls = 'gold'; }
+      else if (st.chips && st.mult){ txt = '+' + fmt(st.chips) + ' +' + fmt(st.mult); }
+      else if (st.chips){ txt = '+' + fmt(st.chips); cls = 'chip'; }
+      else if (st.mult){ txt = '+' + fmt(st.mult); }
+      pulseJoker(st.ji, txt, cls);
+      chips += st.chips || 0; mult += st.mult || 0; mult *= (st.xmult || 1);
+      scoreBoxSet(chips, mult, res.name, res.lvl);
+      sfx('joker');
+      await fastSleep(280);
+    }
+  }
+  const total = Math.floor(chips * mult);
+  if (total > 0 && (!S.stats.bestHand || total > S.stats.bestHand.score)){
+    S.stats.bestHand = {name: res.name, score: total};
+  }
+  showPvTotal(total);
+  sfx('score');
+  await fastSleep(260);
+  /* glass break */
+  const broken = [];
+  for (const id of res.ev.scoringIds){
+    const c = cardById(id);
+    const step = res.steps.find(s => s.kind === 'card' && s.id === id);
+    if (c.enh === 'glass' && step && !step.debuffed && Math.random() < 0.25){
+      c.gone = true; broken.push(id);
+      S.hand = S.hand.filter(x => x !== id);
+      S.discard = S.discard.filter(x => x !== id);
+      S.drawOrder = S.drawOrder.filter(x => x !== id);
+      S.destroyed.push(id);
+    }
+  }
+  await addScoreTween(total);
+  for (const id of playedIds){ if (!cardById(id).gone) S.discard.push(id); }
+  S.handsLeft--;
+  drawCards(8 - S.hand.length);
+  renderHand(); renderDeckStack(); renderSortButtons();
+  await fastSleep(160);
+  clearPlayZone();
+  const b = currentBlind();
+  const won = S.roundScore >= b.target;
+  if (broken.length) toast('유리 카드가 깨졌습니다!');
+  if (won){
+    await fastSleep(220);
+    await onRoundWin();
+    busy = false; skipAnim = false;
+    updateButtons();
+    return;
+  }
+  if (S.handsLeft <= 0 || S.hand.length === 0){
+    busy = false; skipAnim = false;
+    updateButtons();
+    onGameOver();
+    return;
+  }
+  busy = false; skipAnim = false;
+  renderAll();
+  save();
+}
+
+function addScoreTween(total){
+  return new Promise(resolve => {
+    const start = S.roundScore;
+    const end = start + total;
+    const dur = Math.max(120, 520 / speedMul);
+    const t0 = performance.now();
+    if (skipAnim){
+      S.roundScore = end; setScoreDisplay(end); resolve(); return;
+    }
+    function tick(now){
+      const k = skipAnim ? 1 : Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const cur = Math.round(start + (end - start) * e);
+      setScoreDisplay(cur);
+      if (k < 1) requestAnimationFrame(tick);
+      else { S.roundScore = end; setScoreDisplay(end); resolve(); }
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+async function onRoundWin(){
+  const b = currentBlind();
+  const handsRemaining = S.handsLeft;
+  const bonus = handsRemaining * 1;
+  const piggy = S.jokers.filter(j => j.id === 'piggy').length * 2;
+  const baseReward = b.reward;
+  const total = bonus + piggy + baseReward;
+  S.money += total;
+  S.stats.totalEarned += total;
+  const victory = (S.blindIdx === 2 && S.ante >= 8);
+  updateBest();
+  S.shop = {
+    items: genShop(),
+    summary: {
+      blindName: b.fullName, score: S.roundScore, target: b.target,
+      base: baseReward, bonus: bonus, handBonusCount: handsRemaining, piggy: piggy,
+      total: total, victory: victory, ante: S.ante
+    }
+  };
+  S.stage = 'shop';
+  S.hand.forEach(id => S.discard.push(id));
+  S.hand = []; S.selected = [];
+  busy = false; skipAnim = false;
+  renderAll();
+  renderShop();
+  save();
+  sfx('win');
+}
+
+function onGameOver(){
+  S.stage = 'over';
+  updateBest();
+  S.hand.forEach(id => S.discard.push(id));
+  S.hand = []; S.selected = [];
+  save();
+  openGameOver();
+  sfx('lose');
+}
+
+function nextBlind(){
+  if (busy || S.stage !== 'shop') return;
+  closeOverlay(true);
+  S.shop = null;
+  if (S.blindIdx === 2){ S.ante++; S.blindIdx = 0; } else S.blindIdx++;
+  setupBlind();
+  drawCards(8);
+  S.stage = 'play';
+  busy = false; skipAnim = false;
+  renderAll();
+  save();
+  sfx('start');
+}
+
+/* ---------- shop ---------- */
+function makeJokerItem(){
+  const owned = S.jokers.map(j => j.id);
+  const pool = JOKER_IDS.filter(id => !owned.includes(id));
+  const list = pool.length ? pool : JOKER_IDS;
+  const key = list[Math.floor(Math.random() * list.length)];
+  return {kind:'joker', key: key, price: JOKERS[key].cost, sold: false};
+}
+function makePlanetItem(){
+  const key = HAND_ORDER[Math.floor(Math.random() * HAND_ORDER.length)];
+  return {kind:'planet', key: key, price: 3, sold: false};
+}
+function makeTarotItem(){
+  const keys = Object.keys(TAROTS);
+  const key = keys[Math.floor(Math.random() * keys.length)];
+  return {kind:'tarot', key: key, price: 3, sold: false};
+}
+function genShop(){
+  const items = [];
+  for (let i = 0; i < 4; i++){
+    const r = Math.random();
+    if (r < 0.45) items.push(makeJokerItem());
+    else if (r < 0.78) items.push(makePlanetItem());
+    else items.push(makeTarotItem());
+  }
+  return items;
+}
+function sellPrice(id){ return Math.max(1, Math.floor((JOKERS[id].cost || 2) / 2)); }
+function applyTarot(key){
+  let pool;
+  let n = 1;
+  if (key === 'bonus'){ pool = S.deck.filter(c => !c.gone && !c.enh); n = 2; }
+  else if (key === 'mult'){ pool = S.deck.filter(c => !c.gone && !c.enh); n = 2; }
+  else { pool = S.deck.filter(c => !c.gone); n = 1; }
+  if (pool.length < n) pool = S.deck.filter(c => !c.gone);
+  const chosen = [];
+  const tmp = pool.slice();
+  while (chosen.length < n && tmp.length){
+    const i = Math.floor(Math.random() * tmp.length);
+    chosen.push(tmp.splice(i, 1)[0]);
+  }
+  const enhKey = key === 'bonus' ? 'bonus' : key === 'mult' ? 'mult' : 'glass';
+  chosen.forEach(c => { c.enh = enhKey; });
+  const list = chosen.map(c => SUITS[c.s].sym + rankLabel(c.r)).join(', ');
+  if (key === 'bonus') return `힘의 타로: ${list}에 보너스 강화(+30 칩)!`;
+  if (key === 'mult') return `연인의 타로: ${list}에 멀티 강화(+4 배수)!`;
+  return `유리의 타로: ${list}이(가) 유리 카드가 되었습니다!`;
+}
+function buyItem(i){
+  if (busy || S.stage !== 'shop' || !S.shop) return;
+  const it = S.shop.items[i];
+  if (!it || it.sold) return;
+  if (S.money < it.price){ toast('돈이 부족합니다'); sfx('error'); return; }
+  if (it.kind === 'joker'){
+    if (S.jokers.length >= 5){ toast('조커 슬롯이 가득 찼어요 (최대 5개)'); sfx('error'); return; }
+    S.money -= it.price;
+    S.jokers.push({id: it.key});
+    it.sold = true;
+    toast(`${JOKERS[it.key].name} 조커를 구매했습니다!`);
+    sfx('buy');
+    lastBoughtIndex = i;
+  } else if (it.kind === 'planet'){
+    S.money -= it.price;
+    S.levels[it.key] = (S.levels[it.key] || 1) + 1;
+    it.sold = true;
+    toast(`${HAND_MAP[it.key].name} Lv.${S.levels[it.key]} 달성!`);
+    sfx('buy');
+    lastBoughtIndex = i;
+  } else {
+    S.money -= it.price;
+    const msg = applyTarot(it.key);
+    it.sold = true;
+    toast(msg);
+    sfx('buy');
+    lastBoughtIndex = i;
+  }
+  renderShop();
+  renderAll();
+  save();
+}
+let lastBoughtIndex = -1;
+function rerollShop(){
+  if (busy || S.stage !== 'shop' || !S.shop) return;
+  if (S.money < 5){ toast('리롤에는 $5가 필요합니다'); sfx('error'); return; }
+  S.money -= 5;
+  S.shop.items = genShop();
+  lastBoughtIndex = -1;
+  renderShop();
+  renderAll();
+  save();
+  sfx('reroll');
+}
+function sellJoker(idx){
+  if (busy) return;
+  const j = S.jokers[idx];
+  if (!j) return;
+  const price = sellPrice(j.id);
+  S.jokers.splice(idx, 1);
+  S.money += price;
+  toast(`${JOKERS[j.id].name} 판매 +$${price}`);
+  sfx('buy');
+  closeOverlay();
+  renderAll();
+  if (S.stage === 'shop' && S.shop) renderShop();
+  save();
+}
+
+/* ---------- card rendering ---------- */
+function faceSvg(rl, s){
+  const isRed = (s === 'H' || s === 'D');
+  const sym = SUITS[s].sym;
+  const tintA = isRed ? '#ffdada' : '#d6e4ff';
+  const tintB = isRed ? '#fff0dc' : '#eaf1ff';
+  const robe = rl === 'K' ? '#7a3fd0' : rl === 'Q' ? '#e04878' : '#2c8e5f';
+  const hat = rl === 'K'
+    ? `<polygon points="17,25 19,12 25,18 30,8 35,18 41,12 43,25" fill="#ffcf3f" stroke="#6b4a06" stroke-width="1.6" stroke-linejoin="round"/><rect x="28.8" y="3" width="2.4" height="6" fill="#ffcf3f" stroke="#6b4a06" stroke-width=".8"/><rect x="26.5" y="5.5" width="7" height="2.2" fill="#ffcf3f" stroke="#6b4a06" stroke-width=".8"/>`
+    : rl === 'Q'
+    ? `<polygon points="19,25 21,15 26,21 30,12 34,21 39,15 41,25" fill="#ffd76a" stroke="#6b4a06" stroke-width="1.6" stroke-linejoin="round"/><circle cx="30" cy="19" r="2.3" fill="#ff5d8f" stroke="#7a1538" stroke-width=".8"/>`
+    : `<path d="M18 25 Q30 7 42 25 Z" fill="#2c8e5f" stroke="#123f2a" stroke-width="1.6"/><path d="M39 21 Q48 10 45 23 Q42 25 39 21 Z" fill="#fff4c2" stroke="#123f2a" stroke-width="1.2"/>`;
+  const hair = rl === 'Q' ? '<path d="M21 31 Q19 42 24 45 L25 33 Z M39 31 Q41 42 36 45 L35 33 Z" fill="#7a4a1e"/>' : '';
+  const beard = rl === 'K' ? '<path d="M23.5 35 Q24 45 30 46.5 Q36 45 36.5 35 Q32.5 39.5 30 38.5 Q27.5 39.5 23.5 35 Z" fill="#f4f6f8" stroke="#3a2a1a" stroke-width="1"/>' : '';
+  return `<svg class="facesvg" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`
+    + `<rect x="2.5" y="2.5" width="55" height="75" rx="5" fill="#fbf5e6" stroke="#1b2233" stroke-width="2"/>`
+    + `<rect x="6.5" y="6.5" width="47" height="67" rx="3" fill="${tintB}"/>`
+    + `<polygon points="6.5,6.5 30,6.5 30,73.5 6.5,73.5" fill="${tintA}"/>`
+    + `<line x1="6.5" y1="47" x2="53.5" y2="33" stroke="#1b2233" stroke-width=".8" opacity=".22"/>`
+    + hair + hat
+    + `<circle cx="30" cy="33.5" r="7.5" fill="#ffe0bd" stroke="#3a2a1a" stroke-width="1.5"/>`
+    + `<circle cx="27.2" cy="32.6" r="1.05" fill="#2a1c12"/><circle cx="32.8" cy="32.6" r="1.05" fill="#2a1c12"/>`
+    + `<path d="M27.5 37 Q30 38.8 32.5 37" fill="none" stroke="#3a2a1a" stroke-width="1" stroke-linecap="round"/>`
+    + beard
+    + `<path d="M15.5 65 Q16.5 45 30 44.5 Q43.5 45 44.5 65 Z" fill="${robe}" stroke="#1b2233" stroke-width="1.7" stroke-linejoin="round"/>`
+    + `<path d="M24 45.5 L30 53 L36 45.5" fill="none" stroke="#ffcf3f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<path d="M30 53 L30 60" stroke="#ffcf3f" stroke-width="1.6"/>`
+    + `<circle cx="30" cy="58" r="6.4" fill="#fff" stroke="#1b2233" stroke-width="1.3"/>`
+    + `<text x="30" y="62.5" text-anchor="middle" font-size="11" font-weight="700" fill="${isRed ? '#d82b45' : '#1b2440'}">${sym}</text>`
+    + `</svg>`;
+}
+function cardHTML(id, extraClass){
+  const c = cardById(id);
+  if (!c) return '';
+  const su = SUITS[c.s];
+  const rl = rankLabel(c.r);
+  const b = currentBlind();
+  const debuffSuit = (b.boss && b.boss.suit) ? b.boss.suit : null;
+  const isDeb = !!(debuffSuit && c.s === debuffSuit);
+  let center;
+  if (c.r === 14){
+    center = '<span class="ace-orn"></span><span class="pip big">' + su.sym + '</span>';
+  } else if (c.r >= 11){
+    center = faceSvg(rl, c.s);
+  } else {
+    center = '<span class="pips">' + (PIPS[c.r] || []).map(p =>
+      '<span class="pip' + (p[1] > 60 ? ' flip' : '') + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' + su.sym + '</span>'
+    ).join('') + '</span>';
+  }
+  const enhBadge = c.enh === 'bonus' ? '<span class="enh-badge b">＋</span>'
+    : c.enh === 'mult' ? '<span class="enh-badge m">×</span>'
+    : c.enh === 'glass' ? '<span class="enh-badge g">◇</span>' : '';
+  const debMark = isDeb ? '<span class="dm">✕</span>' : '';
+  const sel = S.selected.includes(id) ? ' sel' : '';
+  return '<button class="card s-' + c.s + (c.enh ? ' enh-' + c.enh : '') + (isDeb ? ' debuff' : '') + sel + (extraClass ? ' ' + extraClass : '') + '" data-id="' + id + '" aria-label="' + rl + ' ' + su.name + '">'
+    + '<span class="inner">'
+    + '<span class="cnr tl"><b>' + rl + '</b><i>' + su.sym + '</i></span>'
+    + '<span class="cnr br"><b>' + rl + '</b><i>' + su.sym + '</i></span>'
+    + '<span class="face">' + center + '</span>'
+    + '</span>' + enhBadge + debMark + '</button>';
+}
+
+/* ---------- HUD rendering ---------- */
+function setScoreDisplay(v){
+  const b = currentBlind();
+  $('roundScoreVal').textContent = fmt(v);
+  $('mScore').textContent = fmt(v);
+  const pct = Math.max(0, Math.min(100, (v / Math.max(1, b.target)) * 100));
+  $('mBar').style.width = pct.toFixed(1) + '%';
+}
+function updateMuteBtns(){
+  document.querySelectorAll('.js-mute').forEach(btn => {
+    btn.textContent = muted ? '♪̶' : '♪';
+    btn.classList.toggle('mute-on', !muted);
+    btn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+  });
+  const sb = $('muteBtn');
+  if (sb) sb.textContent = muted ? '소리 OFF' : '♪ ON';
+}
+function updateSpeedBtns(){
+  document.querySelectorAll('.js-speed').forEach(btn => {
+    btn.textContent = window.innerWidth >= 800 ? ('⏩ ×' + speedMul) : ('⏩×' + speedMul);
+    btn.classList.toggle('lime', speedMul > 1);
+  });
+}
+function toggleMute(){
+  muted = !muted;
+  try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch(e){}
+  updateMuteBtns();
+  if (!muted) sfx('select');
+}
+function cycleSpeed(){
+  speedMul = speedMul === 1 ? 2 : speedMul === 2 ? 4 : 1;
+  try { localStorage.setItem(SPEED_KEY, String(speedMul)); } catch(e){}
+  updateSpeedBtns();
+  sfx('select');
+  toast('점수 연출 속도 ×' + speedMul);
+}
+
+function renderHUD(){
+  const b = currentBlind();
+  const type = b.type;
+  const bannerText = b.fullName;
+  $('blindName') && ($('blindName').textContent = bannerText);
+  $('blindBanner').textContent = bannerText;
+  $('blindBanner').className = 'blind-banner ' + type;
+  $('mBlindPill').textContent = b.name;
+  $('mBlindPill').className = 'm-blind ' + type;
+  $('blindBadge').innerHTML = b.meta.badge.replace('\n', '<br>');
+  $('blindBadge').className = 'blind-badge ' + type;
+  $('targetVal').textContent = fmt(b.target);
+  $('mTarget').textContent = fmt(b.target);
+  $('mTarget2').textContent = fmt(b.target);
+  $('rewardVal').textContent = '$' + b.reward;
+  const bossPanel = $('bossNote');
+  if (b.boss){
+    bossPanel.hidden = false;
+    bossPanel.innerHTML = '<div class="boss-title">보스 효과 · ' + esc(b.boss.name) + '</div><div class="boss-desc">' + esc(b.boss.desc) + '</div>';
+    $('mBoss').hidden = false;
+    $('mBoss').textContent = '보스: ' + b.boss.name + ' — ' + b.boss.desc;
+  } else {
+    bossPanel.hidden = true;
+    $('mBoss').hidden = true;
+  }
+  setScoreDisplay(S.roundScore);
+  $('moneyVal').textContent = '$' + S.money;
+  $('mMoney').textContent = '$' + S.money;
+  $('handsVal').textContent = S.handsLeft;
+  $('discardsVal').textContent = S.discardsLeft;
+  $('handsVal').classList.toggle('zero', S.handsLeft <= 0);
+  $('discardsVal').classList.toggle('zero', S.discardsLeft <= 0);
+  $('anteVal').textContent = S.ante;
+  $('roundVal').textContent = S.blindIdx + 1;
+  $('mCounters').innerHTML = '핸드 <b>' + S.handsLeft + '</b> · 버리기 <b>' + S.discardsLeft + '</b> · 앤티 <b>' + S.ante + '</b> · 라운드 <b>' + (S.blindIdx + 1) + '/3</b>';
+  updateMuteBtns();
+  updateSpeedBtns();
+  renderSortButtons();
+}
+function renderJokers(){
+  const bar = $('jokerBar');
+  let html = '';
+  for (let i = 0; i < 5; i++){
+    const j = S.jokers[i];
+    if (j){
+      const d = JOKERS[j.id] || JOKERS.joker;
+      html += '<button class="joker-slot filled" data-joker="' + i + '" style="--c1:' + d.c1 + ';--c2:' + d.c2 + '" aria-label="' + esc(d.name) + ' 조커 설명 보기">'
+        + '<span class="jg">' + d.glyph + '</span>'
+        + '<span class="joker-name">' + esc(d.name) + '</span>'
+        + '</button>';
+    } else {
+      html += '<div class="joker-slot empty" aria-hidden="true"></div>';
+    }
+  }
+  bar.innerHTML = html;
+}
+function renderHand(){
+  $('handCards').innerHTML = S.hand.map(id => cardHTML(id, '')).join('');
+  $('handCount').textContent = S.hand.length + '/8';
+}
+function renderDeckStack(){
+  const total = 52 - (S.destroyed ? S.destroyed.length : 0);
+  $('deckCountLbl').textContent = S.drawOrder.length + '/' + total;
+}
+function setHandHUD(name, lv, chips, mult){
+  $('handNameSide').textContent = name;
+  $('handLvSide').textContent = lv ? 'Lv.' + lv : '';
+  const cs = chips === null ? '—' : fmt(chips);
+  const ms = mult === null ? '—' : fmt(mult);
+  $('chipsSide').textContent = cs; $('multSide').textContent = ms;
+  $('mChips').textContent = cs; $('mMult').textContent = ms;
+  $('mHandName').textContent = lv ? (name + ' Lv.' + lv) : name;
+}
+function updatePreview(){
+  if (!S) return;
+  if (busy) return;
+  if (S.stage === 'play' && S.selected.length > 0){
+    const ids = S.hand.filter(id => S.selected.includes(id));
+    if (ids.length){
+      const res = computeScore(ids);
+      setHandHUD(res.name, res.lvl, res.chips, res.mult);
+      return;
+    }
+  }
+  setHandHUD('카드 선택', null, null, null);
+}
+function updateButtons(){
+  const play = $('btnPlay'), disc = $('btnDiscard');
+  const dis = busy || !S || S.stage !== 'play';
+  play.classList.toggle('disabled', dis);
+  disc.classList.toggle('disabled', dis);
+  play.setAttribute('aria-disabled', dis ? 'true' : 'false');
+  disc.setAttribute('aria-disabled', dis ? 'true' : 'false');
+  $('skipBtn').hidden = !(busy && S && S.stage === 'play');
+}
+function renderAll(){
+  renderHUD();
+  renderJokers();
+  renderHand();
+  renderDeckStack();
+  updatePreview();
+  updateButtons();
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* ---------- overlay base ---------- */
+function openOverlay(kind, html, keepScroll){
+  const ov = $('overlay');
+  const sh = $('sheet');
+  const same = overlaySame(ov, kind);
+  const prevScroll = sh.scrollTop;
+  overlayKind = kind;
+  sh.className = 'sheet ' + kind + '-sheet';
+  sh.innerHTML = html;
+  ov.classList.add('show');
+  ov.dataset.kind = kind;
+  sh.scrollTop = (keepScroll && same) ? prevScroll : 0;
+}
+function overlaySame(ov, kind){ return ov.classList.contains('show') && ov.dataset.kind === kind; }
+function closeOverlay(force){
+  if (!force && (overlayKind === 'shop' || overlayKind === 'gameover')) return;
+  overlayKind = null;
+  $('overlay').classList.remove('show');
+  $('sheet').innerHTML = '';
+  stopRankingPoll();
+}
+
+/* ---------- shop overlay ---------- */
+function shopItemHTML(it, i){
+  const afford = S.money >= it.price;
+  const sold = it.sold;
+  let tag, name, desc, art;
+  if (it.kind === 'joker'){
+    const d = JOKERS[it.key];
+    tag = '<span class="type-tag t-joker">조커</span>';
+    name = d.name; desc = d.desc;
+    art = '<div class="item-art art-joker" style="--c1:' + d.c1 + ';--c2:' + d.c2 + '"><span class="jg">' + d.glyph + '</span></div>';
+  } else if (it.kind === 'planet'){
+    const hd = HAND_MAP[it.key], pl = PLANETS[it.key];
+    const lv = S.levels[it.key] || 1;
+    const b1 = handBase(it.key, lv), b2 = handBase(it.key, lv + 1);
+    tag = '<span class="type-tag t-planet">행성</span>';
+    name = pl.name + ' (' + hd.name + ')';
+    desc = 'Lv.' + lv + ' → Lv.' + (lv + 1) + ' · ' + b1.chips + '×' + b1.mult + ' → ' + b2.chips + '×' + b2.mult;
+    art = '<div class="item-art art-planet"><span class="planet-ball">' + pl.glyph + '</span></div>';
+  } else {
+    const d = TAROTS[it.key];
+    tag = '<span class="type-tag t-tarot">타로</span>';
+    name = d.name; desc = d.desc;
+    art = '<div class="item-art art-tarot" style="--c1:' + (d.c1 || '#d6378f') + ';--c2:' + (d.c2 || '#7a1c4a') + '"><span class="tarot-glyph">' + d.glyph + '</span></div>';
+  }
+  const full = it.kind === 'joker' && S.jokers.length >= 5;
+  let btn;
+  if (sold) btn = '<div class="item-buy sold">품절</div>';
+  else btn = '<button class="item-buy' + ((afford && !full) ? '' : ' off') + '" data-act="buy" data-i="' + i + '">구매 $' + it.price + '</button>';
+  const why = (!sold && full) ? '<div class="item-note">조커 슬롯이 가득 찼어요</div>'
+    : ((!sold && !afford) ? '<div class="item-note">돈이 부족해요</div>' : '');
+  return '<div class="shop-item' + (sold ? ' is-sold' : '') + (lastBoughtIndex === i ? ' bought' : '') + '">'
+    + '<div class="item-top">' + tag + '<span class="item-price">$' + it.price + '</span></div>'
+    + art
+    + '<div class="item-name">' + esc(name) + '</div>'
+    + '<div class="item-desc">' + esc(desc) + '</div>'
+    + why + btn + '</div>';
+}
+function renderShop(){
+  if (!S || !S.shop) return;
+  const sm = S.shop.summary;
+  const nextB = nextBlindInfo();
+  const itemsHtml = S.shop.items.map((it, i) => shopItemHTML(it, i)).join('');
+  const sheet = $('sheet');
+  const prevScroll = sheet.scrollTop;
+  const wasShop = overlayKind === 'shop' && $('overlay').classList.contains('show');
+  sheet.className = 'sheet shop-sheet';
+  sheet.innerHTML =
+    '<div class="shop-head">'
+    + '<div class="shop-title"><img src="ssap-logo.png" alt="">상점</div>'
+    + '<div class="shop-head-right"><span class="shop-slots">조커 ' + S.jokers.length + '/5</span><span class="shop-money">$' + S.money + '</span></div>'
+    + '</div>'
+    + '<div class="shop-sum">'
+    + '<div class="sum-main"><b class="sum-clear">' + (sm.victory ? '★ 앤티 8 클리어! ★ ' : '') + esc(sm.blindName) + ' 클리어!</b>'
+    + '<span class="sum-score">' + fmt(sm.score) + ' / ' + fmt(sm.target) + '</span></div>'
+    + '<div class="sum-parts">'
+    + '<span>상금 <b>+$' + sm.base + '</b></span>'
+    + '<span>남은 핸드 보너스(' + sm.handBonusCount + ') <b>+$' + sm.bonus + '</b></span>'
+    + (sm.piggy ? '<span>티끌 모아 <b>+$' + sm.piggy + '</b></span>' : '')
+    + '<span class="sum-total">총 <b>+$' + sm.total + '</b></span>'
+    + '</div></div>'
+    + '<div class="shop-items">' + itemsHtml + '</div>'
+    + '<div class="shop-foot">'
+    + '<div class="shop-next-info">다음: <b>' + esc(nextB.label) + '</b></div>'
+    + '<button class="shop-btn btn-amber" data-act="reroll">리롤 $5</button>'
+    + '<button class="shop-btn btn-green next" data-act="next">다음 블라인드 →</button>'
+    + '</div>';
+  overlayKind = 'shop';
+  $('overlay').classList.add('show');
+  $('overlay').dataset.kind = 'shop';
+  $('sheet').scrollTop = wasShop ? prevScroll : 0;
+}
+
+/* ---------- modals ---------- */
+function openRunInfo(){
+  if (busy || !S) return;
+  sfx('open');
+  const curKey = (S.stage === 'play' && S.selected.length) ? computeScore(S.hand.filter(id => S.selected.includes(id))).key : null;
+  const rows = HAND_ORDER.map(k => {
+    const hd = HAND_MAP[k], lv = S.levels[k] || 1, bb = handBase(k, lv);
+    return '<div class="ri-row' + (curKey === k ? ' cur' : '') + '">'
+      + '<div class="ri-name">' + hd.name + ' <span class="ri-lv">Lv.' + lv + '</span></div>'
+      + '<div class="ri-nums"><span class="ri-chip">' + bb.chips + '</span><span class="ri-x">×</span><span class="ri-mult">' + bb.mult + '</span></div>'
+      + '<div class="ri-planet">' + PLANETS[k].glyph + ' ' + PLANETS[k].name + '</div>'
+      + '</div>';
+  }).join('');
+  const jl = S.jokers.length
+    ? S.jokers.map(j => '<span class="ri-joker"><b>' + JOKERS[j.id].glyph + '</b> ' + esc(JOKERS[j.id].name) + ' — ' + esc(JOKERS[j.id].desc) + '</span>').join('')
+    : '<span class="ri-none">아직 보유한 조커가 없습니다</span>';
+  openOverlay('runinfo',
+    '<div class="modal-head"><div class="modal-title">런 정보</div><button class="modal-x" data-act="close" aria-label="닫기">✕</button></div>'
+    + '<div class="ri-table">' + rows + '</div>'
+    + '<div class="ri-stats">'
+    + '<span>앤티 <b>' + S.ante + '</b></span><span>라운드 <b>' + (S.blindIdx + 1) + '/3</b></span>'
+    + '<span>보유 <b>$' + S.money + '</b></span><span>플레이한 핸드 <b>' + S.stats.handsPlayed + '</b></span>'
+    + '<span>최고 핸드 <b>' + (S.stats.bestHand ? esc(S.stats.bestHand.name) + ' ' + fmt(S.stats.bestHand.score) : '—') + '</b></span>'
+    + '</div>'
+    + '<div class="ri-jokers">' + jl + '</div>'
+    + '<div class="modal-foot"><button class="btn-blue modal-btn" data-act="close">닫기</button></div>'
+  );
+}
+function openDeck(){
+  if (busy || !S) return;
+  sfx('open');
+  const bySuit = {};
+  SUIT_KEYS.forEach(s => { bySuit[s] = S.drawOrder.map(cardById).filter(c => c && c.s === s).sort((a, b) => b.r - a.r); });
+  const suitHtml = SUIT_KEYS.map(s => {
+    const list = bySuit[s];
+    const cards = list.length
+      ? list.map(c => '<div class="mini-card s-' + c.s + (c.enh ? ' enh-' + c.enh : '') + '" title="' + rankLabel(c.r) + ' ' + SUITS[c.s].name + '"><b>' + rankLabel(c.r) + '</b><i>' + SUITS[c.s].sym + '</i></div>').join('')
+      : '<span class="deck-empty">남은 카드 없음</span>';
+    return '<div class="deck-suit"><div class="deck-suit-head ds-' + s + '"><span class="ds-sym">' + SUITS[s].sym + '</span>' + SUITS[s].name + '<b>' + list.length + '장</b></div><div class="deck-grid">' + cards + '</div></div>';
+  }).join('');
+  const total = 52 - (S.destroyed ? S.destroyed.length : 0);
+  openOverlay('deck',
+    '<div class="modal-head"><div class="modal-title">남은 덱 <span class="deck-count">' + S.drawOrder.length + '/' + total + '</span></div><button class="modal-x" data-act="close" aria-label="닫기">✕</button></div>'
+    + '<div class="deck-sum">드로우 더미 <b>' + S.drawOrder.length + '</b> · 손패 <b>' + S.hand.length + '</b> · 버림 더미 <b>' + S.discard.length + '</b>' + (S.destroyed.length ? ' · 소멸 <b>' + S.destroyed.length + '</b>' : '') + '</div>'
+    + suitHtml
+    + '<div class="modal-foot"><button class="btn-blue modal-btn" data-act="close">닫기</button></div>'
+  );
+}
+function openJoker(i){
+  if (busy || !S || !S.jokers[i]) return;
+  sfx('open');
+  const j = S.jokers[i], d = JOKERS[j.id];
+  openOverlay('joker',
+    '<div class="modal-head"><div class="modal-title">조커</div><button class="modal-x" data-act="close" aria-label="닫기">✕</button></div>'
+    + '<div class="jm-body">'
+    + '<div class="jm-art" style="--c1:' + d.c1 + ';--c2:' + d.c2 + '"><span class="jg">' + d.glyph + '</span></div>'
+    + '<div class="jm-info"><div class="jm-name">' + esc(d.name) + '</div><div class="jm-desc">' + esc(d.desc) + '</div>'
+    + '<div class="jm-sell">판매가 <b>$' + sellPrice(j.id) + '</b> · 슬롯 ' + (i + 1) + '/5</div></div>'
+    + '</div>'
+    + '<div class="modal-foot two">'
+    + '<button class="btn-red modal-btn" data-act="sell" data-i="' + i + '">판매 +$' + sellPrice(j.id) + '</button>'
+    + '<button class="btn-blue modal-btn" data-act="close">닫기</button>'
+    + '</div>'
+  );
+}
+function openOptions(confirmNew){
+  if (busy || !S) return;
+  confirmNewRun = !!confirmNew;
+  sfx('open');
+  const best = loadBest();
+  const bestTxt = (best && best.ante)
+    ? ('앤티 ' + best.ante + ' · ' + ['파3 티오프','파4 어프로치','보스 블라인드'][best.blindIdx] + ' 도달 · 최고 라운드 점수 ' + fmt(best.roundScore || 0))
+    : '아직 기록이 없습니다';
+  openOverlay('options',
+    '<div class="modal-head"><div class="modal-title">옵션</div><button class="modal-x" data-act="close" aria-label="닫기">✕</button></div>'
+    + '<div class="opt-row"><div><b>효과음</b><span>Web Audio로 만드는 간단한 효과음</span></div><button class="opt-toggle' + (muted ? '' : ' on') + '" data-act="mute">' + (muted ? '꺼짐 OFF' : '켜짐 ON') + '</button></div>'
+    + '<div class="opt-row"><div><b>점수 연출 속도</b><span>빠르게 하거나 플레이 중 화면을 탭해 건너뛸 수 있어요</span></div><button class="opt-toggle' + (speedMul > 1 ? ' on' : '') + '" data-act="speed">×' + speedMul + (speedMul > 1 ? ' 빠르게' : ' 보통') + '</button></div>'
+    + '<div class="opt-row"><div><b>기본 정렬</b><span>새로 뽑은 카드의 정렬 기준</span></div><div class="opt-seg"><button data-act="sortmode" data-v="rank" class="' + (S.sortMode === 'rank' ? 'on' : '') + '">랭크</button><button data-act="sortmode" data-v="suit" class="' + (S.sortMode === 'suit' ? 'on' : '') + '">수트</button></div></div>'
+    + '<div class="opt-row"><div><b>최고 기록</b><span>' + bestTxt + '</span></div></div>'
+    + '<div class="opt-danger">'
+    + (confirmNewRun
+      ? '<div class="confirm-msg">정말 새 런을 시작할까요?<span>현재 진행 중인 런은 사라집니다.</span></div>'
+        + '<div class="modal-foot two"><button class="btn-red modal-btn" data-act="newrun">새 런 시작</button><button class="btn-blue modal-btn" data-act="options">취소</button></div>'
+      : '<button class="btn-red modal-btn wide" data-act="newrun-ask">새 런 시작</button>')
+    + '</div>'
+    + '<div class="modal-foot"><button class="btn-blue modal-btn" data-act="close">닫기</button></div>'
+  );
+}
+function openGameOver(){
+  const best = loadBest();
+  const b = currentBlind();
+  openOverlay('gameover',
+    '<div class="over-wrap">'
+    + '<div class="over-kicker">GAME OVER</div>'
+    + '<div class="over-title">게임 오버</div>'
+    + '<div class="over-sub">' + esc(b.fullName) + '에서 아쉽게 라운드가 끝났습니다</div>'
+    + '<div class="over-stats">'
+    + '<div><span>도달 앤티</span><b>' + S.ante + '</b></div>'
+    + '<div><span>라운드 점수</span><b>' + fmt(S.roundScore) + ' / ' + fmt(b.target) + '</b></div>'
+    + '<div><span>이번 런 최고 핸드</span><b>' + (S.stats.bestHand ? esc(S.stats.bestHand.name) + ' ' + fmt(S.stats.bestHand.score) : '—') + '</b></div>'
+    + '<div><span>최고 기록</span><b>' + (best && best.ante ? ('앤티 ' + best.ante + ' · ' + fmt(best.roundScore || 0) + '점') : '—') + '</b></div>'
+    + '</div>'
+    + '<button class="btn-green over-btn" data-act="newrun">새 런 시작</button>'
+    + '</div>'
+  );
+}
+
+/* ================================================================
+   CLOUD: 회원가입 / 로그인 / 쌉앤쌉 랭킹 (web version only)
+   ================================================================ */
+const CLOUD = {
+  cfg: null, configured: false, session: null, user: null, profileNick: '',
+  board: null, boardErr: '', authMsg: '', authMsgOk: false, authTab: 'login',
+  busy: false, lastSubmit: '', submitErr: ''
+};
+let rankingPoll = null;
+function stopRankingPoll(){ if (rankingPoll){ clearInterval(rankingPoll); rankingPoll = null; } }
+function getLocalNick(){
+  try { return localStorage.getItem(NICK_KEY) || ''; } catch(e){ return ''; }
+}
+function saveLocalNick(n){ try { localStorage.setItem(NICK_KEY, n); } catch(e){} }
+
+function cloudHeaders(token){
+  if (!CLOUD.cfg) return {};
+  const h = {'apikey': CLOUD.cfg.key, 'Content-Type': 'application/json'};
+  h['Authorization'] = 'Bearer ' + (token || CLOUD.cfg.key);
+  return h;
+}
+async function cloudInit(){
+  if (!ONLINE) return;
+  try {
+    const r = await fetch('api/config', {cache:'no-store'});
+    if (r.ok){
+      const j = await r.json();
+      if (j && j.configured && j.supabaseUrl && j.supabaseAnonKey){
+        CLOUD.cfg = {url: String(j.supabaseUrl).replace(/\/+$/, ''), key: j.supabaseAnonKey, google: j.googleEnabled !== false};
+        CLOUD.configured = true;
+      }
+    }
+  } catch(e){ CLOUD.configured = false; }
+  if (!CLOUD.configured) return;
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (raw) CLOUD.session = JSON.parse(raw);
+  } catch(e){}
+  const hp = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  if (hp.get('access_token')){
+    CLOUD.session = {access_token: hp.get('access_token'), refresh_token: hp.get('refresh_token') || ''};
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+    persistSession();
+    cloudAfterLogin(true);
+  } else if (CLOUD.session && CLOUD.session.access_token){
+    cloudGetUser().then(ok => { if (ok) cloudAfterLogin(false); });
+  }
+}
+function persistSession(){ try { localStorage.setItem(SESSION_KEY, JSON.stringify(CLOUD.session)); } catch(e){} }
+async function cloudGetUser(){
+  if (!ONLINE || !CLOUD.configured || !CLOUD.session) return false;
+  try {
+    let r = await fetch(CLOUD.cfg.url + '/auth/v1/user', {headers: cloudHeaders(CLOUD.session.access_token)});
+    if (r.status === 401 && CLOUD.session.refresh_token){
+      if (await cloudRefresh()) r = await fetch(CLOUD.cfg.url + '/auth/v1/user', {headers: cloudHeaders(CLOUD.session.access_token)});
+    }
+    if (!r.ok) { CLOUD.session = null; CLOUD.user = null; return false; }
+    CLOUD.user = await r.json();
+    CLOUD.profileNick = (CLOUD.user && CLOUD.user.user_metadata && CLOUD.user.user_metadata.nickname) || '';
+    return true;
+  } catch(e){ return false; }
+}
+async function cloudRefresh(){
+  if (!CLOUD.session || !CLOUD.session.refresh_token) return false;
+  try {
+    const r = await fetch(CLOUD.cfg.url + '/auth/v1/token?grant_type=refresh_token', {method:'POST', headers: cloudHeaders(), body: JSON.stringify({refresh_token: CLOUD.session.refresh_token})});
+    if (!r.ok) return false;
+    const j = await r.json();
+    if (!j.access_token) return false;
+    CLOUD.session = {access_token: j.access_token, refresh_token: j.refresh_token || CLOUD.session.refresh_token};
+    persistSession();
+    return true;
+  } catch(e){ return false; }
+}
+async function cloudAfterLogin(submit){
+  const ok = await cloudGetUser();
+  if (!ok) return;
+  if (CLOUD.profileNick) saveLocalNick(CLOUD.profileNick);
+  else if (getLocalNick()) CLOUD.profileNick = getLocalNick();
+  if (submit) await cloudSubmitBest();
+  await cloudFetchBoard();
+  if (overlayKind === 'ranking') renderRanking();
+}
+async function cloudSignUp(email, password, nickname){
+  const r = await fetch(CLOUD.cfg.url + '/auth/v1/signup', {method:'POST', headers: cloudHeaders(), body: JSON.stringify({email, password, data:{nickname}})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ('가입 실패 (' + r.status + ')'));
+  if (j.access_token){
+    CLOUD.session = {access_token: j.access_token, refresh_token: j.refresh_token || ''};
+    persistSession();
+    await cloudAfterLogin(true);
+    return '회원가입 완료! 쌉앤쌉 랭킹에 참여할 수 있습니다.';
+  }
+  return '가입 확인 메일을 보냈습니다. 메일의 확인 링크를 누른 뒤 로그인하세요.';
+}
+async function cloudSignIn(email, password){
+  const r = await fetch(CLOUD.cfg.url + '/auth/v1/token?grant_type=password', {method:'POST', headers: cloudHeaders(), body: JSON.stringify({email, password})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || j.message || '이메일 또는 비밀번호가 맞지 않습니다');
+  CLOUD.session = {access_token: j.access_token, refresh_token: j.refresh_token || ''};
+  persistSession();
+  await cloudAfterLogin(true);
+  return '로그인되었습니다.';
+}
+function cloudSignOut(){
+  CLOUD.session = null; CLOUD.user = null; CLOUD.profileNick = '';
+  try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+  CLOUD.lastSubmit = '';
+  renderRanking();
+}
+function cloudSignInGoogle(){
+  if (!CLOUD.configured) return;
+  const redirect = encodeURIComponent(location.origin + location.pathname);
+  location.href = CLOUD.cfg.url + '/auth/v1/authorize?provider=google&redirect_to=' + redirect + '&flow_type=implicit';
+}
+async function cloudFetchBoard(){
+  if (!ONLINE || !CLOUD.configured) return;
+  try {
+    const r = await fetch(CLOUD.cfg.url + '/rest/v1/scores?select=nickname,best_score,best_ante,best_blind,best_hand,updated_at&order=best_score.desc,best_ante.desc&limit=20', {headers: cloudHeaders()});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    CLOUD.board = await r.json();
+    CLOUD.boardErr = '';
+  } catch(e){ CLOUD.boardErr = '랭킹을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
+}
+function localCloudBest(){
+  const b = loadBest();
+  if (!b || !b.ante) return {best_score:0, best_ante:1, best_blind:0, best_hand:''};
+  return {best_score: b.roundScore || 0, best_ante: b.ante || 1, best_blind: b.blindIdx || 0, best_hand: b.bestHandName || ''};
+}
+async function cloudSubmitBest(){
+  if (!ONLINE || !CLOUD.configured || !CLOUD.session) return;
+  if (!CLOUD.user){ const ok = await cloudGetUser(); if (!ok) return; }
+  const nick = (CLOUD.profileNick || getLocalNick()).trim().slice(0, 20);
+  if (!nick){ CLOUD.lastSubmit = '닉네임을 설정하면 내 기록이 랭킹에 등록됩니다.'; return; }
+  if (CLOUD.busy) return;
+  CLOUD.busy = true;
+  try {
+    let row = null;
+    const q = await fetch(CLOUD.cfg.url + '/rest/v1/scores?user_id=eq.' + encodeURIComponent(CLOUD.user.id) + '&select=*', {headers: cloudHeaders(CLOUD.session.access_token)});
+    if (q.ok){ const arr = await q.json(); row = arr && arr[0]; }
+    const local = localCloudBest();
+    let merged = local;
+    if (row){
+      const takeLocalScore = local.best_score > (row.best_score || 0);
+      const lw = local.best_ante * 3 + local.best_blind, rw = (row.best_ante || 1) * 3 + (row.best_blind || 0);
+      merged = {
+        best_score: takeLocalScore ? local.best_score : (row.best_score || 0),
+        best_hand: takeLocalScore ? local.best_hand : (row.best_hand || local.best_hand),
+        best_ante: lw > rw ? local.best_ante : (row.best_ante || 1),
+        best_blind: lw > rw ? local.best_blind : (row.best_blind || 0)
+      };
+    }
+    const body = {
+      user_id: CLOUD.user.id, nickname: nick,
+      best_score: merged.best_score, best_ante: merged.best_ante, best_blind: merged.best_blind,
+      best_hand: merged.best_hand || null, updated_at: new Date().toISOString()
+    };
+    const r = await fetch(CLOUD.cfg.url + '/rest/v1/scores?on_conflict=user_id', {
+      method:'POST',
+      headers: Object.assign(cloudHeaders(CLOUD.session.access_token), {'Prefer':'resolution=merge-duplicates,return=representation'}),
+      body: JSON.stringify(body)
+    });
+    if (!r.ok){ CLOUD.lastSubmit = ''; CLOUD.submitErr = '기록 등록 실패 (' + r.status + ') — Supabase RLS/테이블 설정을 확인하세요.'; }
+    else { CLOUD.lastSubmit = '내 최고 기록이 랭킹에 등록되었습니다!'; CLOUD.submitErr = ''; await cloudFetchBoard(); }
+  } catch(e){ CLOUD.lastSubmit = ''; CLOUD.submitErr = '네트워크 오류로 기록을 올리지 못했습니다.'; }
+  CLOUD.busy = false;
+  if (overlayKind === 'ranking') renderRanking();
+}
+function cloudAutoSubmit(){
+  if (!ONLINE || !CLOUD.configured || !CLOUD.session) return;
+  cloudSubmitBest();
+}
+async function cloudUpdateNickname(nick){
+  nick = String(nick || '').trim().slice(0, 20);
+  if (!nick){ CLOUD.authMsg = '닉네임을 입력하세요'; CLOUD.authMsgOk = false; renderRanking(); return; }
+  saveLocalNick(nick);
+  CLOUD.profileNick = nick;
+  if (ONLINE && CLOUD.configured && CLOUD.session){
+    try {
+      await fetch(CLOUD.cfg.url + '/auth/v1/user', {method:'PUT', headers: cloudHeaders(CLOUD.session.access_token), body: JSON.stringify({data:{nickname: nick}})});
+    } catch(e){}
+    await cloudSubmitBest();
+  }
+  CLOUD.authMsg = '닉네임이 저장되었습니다.'; CLOUD.authMsgOk = true;
+  renderRanking();
+}
+
+function openRanking(){
+  if (busy || !S) return;
+  sfx('open');
+  CLOUD.authMsg = ''; CLOUD.authMsgOk = false;
+  renderRanking();
+  if (ONLINE && CLOUD.configured){
+    if (CLOUD.session && !CLOUD.user) cloudGetUser().then(() => { if (overlayKind === 'ranking') renderRanking(); });
+    cloudFetchBoard().then(() => { if (overlayKind === 'ranking') renderRanking(); });
+    stopRankingPoll();
+    rankingPoll = setInterval(() => {
+      if (overlayKind !== 'ranking') { stopRankingPoll(); return; }
+      cloudFetchBoard().then(() => { if (overlayKind === 'ranking') renderRanking(); });
+    }, 15000);
+  }
+}
+function boardHTML(){
+  if (CLOUD.boardErr) return '<div class="rank-empty">' + esc(CLOUD.boardErr) + '</div>';
+  if (!CLOUD.board) return '<div class="rank-empty">랭킹을 불러오는 중…</div>';
+  if (!CLOUD.board.length) return '<div class="rank-empty">아직 등록된 기록이 없습니다. 첫 번째 쌉앤쌉이 되어 보세요!</div>';
+  const myId = CLOUD.user ? CLOUD.user.id : null;
+  const rows = CLOUD.board.map((r, i) => {
+    const isMe = myId && r.user_id === myId;
+    return '<div class="rank-row' + (isMe ? ' me' : '') + '">'
+      + '<span class="rk">' + (i + 1) + '</span>'
+      + '<span class="rn">' + esc(r.nickname || '쌉앤쌉') + '</span>'
+      + '<span class="ra">앤티 ' + (r.best_ante || 1) + '</span>'
+      + '<span class="rs">' + fmt(r.best_score || 0) + '</span>'
+      + '</div>';
+  }).join('');
+  return '<div class="rank-row head"><span>#</span><span>쌉앤쌉 닉네임</span><span>최고 앤티</span><span>최고 점수</span></div>' + rows;
+}
+function renderRanking(){
+  if (overlayKind !== 'ranking'){ /* opening */ }
+  const best = loadBest();
+  const localNick = getLocalNick() || CLOUD.profileNick || '쌉앤쌉';
+  const bestLine = (best && best.ante)
+    ? ('앤티 ' + best.ante + ' · 최고 라운드 점수 ' + fmt(best.roundScore || 0) + ' · 최고 핸드 ' + (best.bestHandName ? esc(best.bestHandName) + ' ' + fmt(best.bestHandScore || 0) : '—'))
+    : '아직 플레이 기록이 없습니다';
+  let body = '';
+  if (!ONLINE){
+    body = '<div class="cloud-note">'
+      + '<b>오프라인 미니앱 버전입니다</b>'
+      + '이 미니앱은 인터넷 연결 없이 이 기기에서 바로 플레이합니다. 회원가입·구글 로그인·실시간 쌉앤쌉 순위는 웹 버전(여의도 Ivy 골프존 SSAP 404 포커)에서 참여할 수 있어요.'
+      + '</div>'
+      + '<div class="profile-card">'
+      + '<span class="profile-nick">내 쌉앤쌉 닉네임</span>'
+      + '<input id="nickInput" maxlength="20" value="' + esc(localNick) + '" placeholder="쌉앤쌉 닉네임" aria-label="쌉앤쌉 닉네임">'
+      + '<button data-act="nick-save">저장</button>'
+      + '</div>'
+      + '<div class="ri-stats"><span>내 최고 기록 <b>' + bestLine + '</b></span></div>';
+  } else if (!CLOUD.configured){
+    body = '<div class="cloud-warn">'
+      + '<b>랭킹 서버가 아직 연결되지 않았습니다</b>'
+      + '회원가입·구글 로그인·실시간 순위는 백엔드 설정(<code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>)을 추가하고 재배포하면 바로 작동합니다. 지금은 이 브라우저에 내 최고 기록만 저장됩니다.'
+      + '</div>'
+      + '<div class="profile-card">'
+      + '<span class="profile-nick">내 쌉앤쌉 닉네임</span>'
+      + '<input id="nickInput" maxlength="20" value="' + esc(localNick) + '" placeholder="쌉앤쌉 닉네임" aria-label="쌉앤쌉 닉네임">'
+      + '<button data-act="nick-save">저장</button>'
+      + '</div>'
+      + '<div class="ri-stats"><span>내 최고 기록 <b>' + bestLine + '</b></span></div>'
+      + '<div class="rank-head-row"><b>쌉앤쌉 랭킹</b></div>'
+      + '<div class="rank-empty">랭킹 서버 연결 후 표시됩니다</div>';
+  } else if (!CLOUD.session){
+    const tab = CLOUD.authTab === 'signup' ? 'signup' : 'login';
+    const form = tab === 'signup'
+      ? '<div class="form-row"><label for="authNick">쌉앤쌉 닉네임</label><input id="authNick" maxlength="20" value="쌉앤쌉" placeholder="쌉앤쌉" autocomplete="nickname"></div>'
+        + '<div class="form-row"><label for="authEmail">이메일</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>'
+        + '<div class="form-row"><label for="authPw">비밀번호</label><input id="authPw" type="password" placeholder="6자 이상" autocomplete="new-password"></div>'
+        + '<button class="auth-btn" data-act="auth-signup">이메일로 회원가입</button>'
+      : '<div class="form-row"><label for="authEmail">이메일</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>'
+        + '<div class="form-row"><label for="authPw">비밀번호</label><input id="authPw" type="password" placeholder="비밀번호" autocomplete="current-password"></div>'
+        + '<button class="auth-btn" data-act="auth-login">이메일로 로그인</button>';
+    body = '<div class="rank-tabs">'
+      + '<button class="rank-tab' + (tab === 'login' ? ' on' : '') + '" data-act="auth-tab" data-v="login">로그인</button>'
+      + '<button class="rank-tab' + (tab === 'signup' ? ' on' : '') + '" data-act="auth-tab" data-v="signup">이메일 회원가입</button>'
+      + '</div>'
+      + '<button class="gbtn" data-act="auth-google"><span class="gicon"></span>Google 계정으로 계속하기</button>'
+      + '<div class="or-line">또는 이메일로</div>'
+      + form
+      + (CLOUD.busy ? '<div class="auth-msg">처리 중…</div>' : '')
+      + (CLOUD.authMsg ? '<div class="auth-msg' + (CLOUD.authMsgOk ? ' ok' : '') + '">' + esc(CLOUD.authMsg) + '</div>' : '')
+      + '<div class="rank-head-row"><b>쌉앤쌉 랭킹</b><button data-act="board-refresh">새로고침</button></div>'
+      + '<div class="rank-list">' + boardHTML() + '</div>';
+  } else {
+    const email = CLOUD.user && CLOUD.user.email ? CLOUD.user.email : '';
+    const nick = CLOUD.profileNick || getLocalNick() || '쌉앤쌉';
+    body = '<div class="profile-card">'
+      + '<span class="profile-nick">🏆 ' + esc(nick) + '</span>'
+      + '<button class="dark" data-act="auth-logout">로그아웃</button>'
+      + '<span class="profile-email">' + esc(email) + ' · 내 최고 기록: ' + fmt((best && best.roundScore) || 0) + '점 (앤티 ' + ((best && best.ante) || 1) + ')</span>'
+      + '</div>'
+      + '<div class="profile-card">'
+      + '<input id="nickInput" maxlength="20" value="' + esc(nick) + '" placeholder="쌉앤쌉 닉네임" aria-label="쌉앤쌉 닉네임">'
+      + '<button data-act="nick-save">닉네임 변경</button>'
+      + '</div>'
+      + (bestLine ? '<div class="ri-stats"><span>내 최고 기록 <b>' + bestLine + '</b></span></div>' : '')
+      + (CLOUD.lastSubmit ? '<div class="cloud-note cloud-ok"><b>' + esc(CLOUD.lastSubmit) + '</b></div>' : '')
+      + (CLOUD.submitErr ? '<div class="cloud-note cloud-err"><b>' + esc(CLOUD.submitErr) + '</b></div>' : '')
+      + '<div class="rank-head-row"><b>실시간 쌉앤쌉 랭킹</b><button data-act="board-refresh">새로고침</button></div>'
+      + '<div class="rank-list">' + boardHTML() + '</div>'
+      + '<div class="pv-hint" style="text-align:center;margin-top:6px">15초마다 자동으로 새로고침됩니다 · 블라인드를 깨면 내 최고 기록이 자동 등록돼요</div>';
+  }
+  openOverlay('ranking',
+    '<div class="modal-head"><div class="modal-title">🏆 쌉앤쌉 랭킹</div><button class="modal-x" data-act="close" aria-label="닫기">✕</button></div>'
+    + '<div class="rank-hero"><img src="ssap-logo.png" alt="SSAP &amp; SSAP 로고"><div><b>SSAP &amp; SSAP 404 포커</b><span>여의도 Ivy 골프존 최고 기록 경쟁</span></div></div>'
+    + body
+    + '<div class="modal-foot"><button class="btn-blue modal-btn" data-act="close">닫기</button></div>'
+  , true);
+}
+
+/* ---------- overlay actions ---------- */
+let authInFlight = false;
+async function handleSheetAction(act, el){
+  if (act === 'close'){ closeOverlay(); return; }
+  if (act === 'buy'){ buyItem(+el.dataset.i); return; }
+  if (act === 'reroll'){ rerollShop(); return; }
+  if (act === 'next'){ nextBlind(); return; }
+  if (act === 'sell'){ sellJoker(+el.dataset.i); return; }
+  if (act === 'newrun-ask'){ openOptions(true); return; }
+  if (act === 'options'){ openOptions(false); return; }
+  if (act === 'newrun'){ startNewRun(); return; }
+  if (act === 'mute'){ toggleMute(); openOptions(confirmNewRun); return; }
+  if (act === 'speed'){ cycleSpeed(); openOptions(confirmNewRun); return; }
+  if (act === 'sortmode'){ closeOverlay(); setSort(el.dataset.v); openOptions(false); return; }
+  if (act === 'nick-save'){
+    const inp = $('nickInput');
+    const v = inp ? inp.value.trim().slice(0, 20) : '';
+    if (!v){ toast('닉네임을 입력하세요'); return; }
+    saveLocalNick(v);
+    CLOUD.profileNick = v;
+    CLOUD.authMsg = '닉네임이 저장되었습니다.'; CLOUD.authMsgOk = true;
+    if (ONLINE && CLOUD.configured && CLOUD.session) await cloudUpdateNickname(v);
+    else renderRanking();
+    return;
+  }
+  if (act === 'auth-tab'){ CLOUD.authTab = el.dataset.v === 'signup' ? 'signup' : 'login'; CLOUD.authMsg = ''; renderRanking(); return; }
+  if (act === 'board-refresh'){ if (ONLINE && CLOUD.configured){ await cloudFetchBoard(); if (overlayKind === 'ranking') renderRanking(); } return; }
+  if (act === 'auth-google'){ cloudSignInGoogle(); return; }
+  if (act === 'auth-logout'){ cloudSignOut(); return; }
+  if (act === 'auth-signup' || act === 'auth-login'){
+    if (authInFlight) return;
+    if (!ONLINE || !CLOUD.configured){ CLOUD.authMsg = '랭킹 서버가 연결되지 않았습니다.'; CLOUD.authMsgOk = false; renderRanking(); return; }
+    const email = ($('authEmail') && $('authEmail').value || '').trim();
+    const pw = ($('authPw') && $('authPw').value) || '';
+    const nick = ($('authNick') && $('authNick').value || '').trim().slice(0, 20) || '쌉앤쌉';
+    if (!email || email.indexOf('@') < 1){ CLOUD.authMsg = '이메일을 확인하세요.'; CLOUD.authMsgOk = false; renderRanking(); return; }
+    if (pw.length < 6){ CLOUD.authMsg = '비밀번호는 6자 이상이어야 합니다.'; CLOUD.authMsgOk = false; renderRanking(); return; }
+    authInFlight = true; CLOUD.busy = true; CLOUD.authMsg = ''; renderRanking();
+    try {
+      let msg;
+      if (act === 'auth-signup') msg = await cloudSignUp(email, pw, nick);
+      else msg = await cloudSignIn(email, pw);
+      CLOUD.authMsg = msg; CLOUD.authMsgOk = true;
+    } catch(err){ CLOUD.authMsg = err && err.message ? err.message : '요청을 처리하지 못했습니다.'; CLOUD.authMsgOk = false; }
+    CLOUD.busy = false; authInFlight = false;
+    renderRanking();
+    return;
+  }
+}
+
+/* ---------- events ---------- */
+function layout(){
+  const wide = window.innerWidth >= 800;
+  document.documentElement.toggleAttribute('data-wide', wide);
+  const jb = $('jokerBar'), ds = $('deckStack');
+  if (jb && ds){
+    if (wide){
+      const table = $('table');
+      if (jb.parentNode !== table) table.insertBefore(jb, $('playZone'));
+      if (ds.parentNode !== table) table.appendChild(ds);
+    } else {
+      const mj = $('mjokers');
+      if (jb.parentNode !== mj) mj.appendChild(jb);
+      if (ds.parentNode !== mj) mj.appendChild(ds);
+    }
+  }
+  updateSpeedBtns();
+}
+
+function init(){
+  layout();
+  window.addEventListener('resize', layout);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlayKind && overlayKind !== 'shop' && overlayKind !== 'gameover') closeOverlay();
+  });
+
+  muted = localStorage.getItem(MUTE_KEY) === '1';
+  const sp = parseInt(localStorage.getItem(SPEED_KEY) || '1', 10);
+  speedMul = [1,2,4].includes(sp) ? sp : 1;
+  updateMuteBtns(); updateSpeedBtns();
+
+  $('handCards').addEventListener('click', e => {
+    const el = e.target.closest('.card');
+    if (!el) return;
+    toggleSelect(el.dataset.id);
+  });
+  $('jokerBar').addEventListener('click', e => {
+    const el = e.target.closest('[data-joker]');
+    if (!el) return;
+    openJoker(+el.dataset.joker);
+  });
+  $('deckStack').addEventListener('click', openDeck);
+  $('btnPlay').addEventListener('click', playSelected);
+  $('btnDiscard').addEventListener('click', discardSelected);
+  $('sortRank').addEventListener('click', () => setSort('rank'));
+  $('sortSuit').addEventListener('click', () => setSort('suit'));
+  $('playZone').addEventListener('click', e => {
+    if (busy) skipScoring();
+  });
+  $('skipBtn').addEventListener('click', e => { e.stopPropagation(); skipScoring(); });
+  $('runInfoBtn').addEventListener('click', openRunInfo);
+  $('optionsBtn').addEventListener('click', () => openOptions(false));
+  $('mRunBtn').addEventListener('click', openRunInfo);
+  $('mOptBtn').addEventListener('click', () => openOptions(false));
+  $('rankBtn').addEventListener('click', openRanking);
+  $('mRankBtn').addEventListener('click', openRanking);
+  document.querySelectorAll('.js-mute').forEach(b => b.addEventListener('click', toggleMute));
+  document.querySelectorAll('.js-speed').forEach(b => b.addEventListener('click', cycleSpeed));
+  $('overlay').addEventListener('click', e => {
+    if (e.target.id === 'overlay' && overlayKind && overlayKind !== 'shop' && overlayKind !== 'gameover') closeOverlay();
+  });
+  $('sheet').addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    handleSheetAction(el.dataset.act, el);
+  });
+  $('sheet').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const act = e.target && e.target.dataset ? e.target.dataset.enter : null;
+  });
+
+  const saved = loadRun();
+  if (saved){
+    S = saved;
+    normalizeState();
+    busy = false; skipAnim = false;
+    renderAll();
+    if (S.stage === 'shop' && S.shop) renderShop();
+    else if (S.stage === 'over') openGameOver();
+    else { overlayKind = null; $('overlay').classList.remove('show'); }
+  } else {
+    newRun(true); /* 초기 로드에서는 저장하지 않음 */
+  }
+  cloudInit();
+}
+
+/* ---------- debug / test handle ---------- */
+window.__balatro404 = {
+  get state(){ return S; },
+  isBusy(){ return busy; },
+  preview(ids){ return computeScore(ids); },
+  evaluate(ids){ return evaluate(ids); },
+  get online(){ return ONLINE; },
+  get cloud(){ return {configured: CLOUD.configured, session: !!CLOUD.session, user: CLOUD.user}; }
+};
+
+init();
+</script>
+</body>
+</html>
